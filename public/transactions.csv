@@ -1,0 +1,908 @@
+id,date,category,merchant,amount
+1,01-01-2025,Rent/Housing,Greenfield Apartments,-1450
+2,01-01-2025,Income,Payroll Deposit,2100
+3,02-01-2025,Transportation,Uber,-51.07
+4,02-01-2025,Dining Out,Sushi Palace,-83.25
+5,03-01-2025,Entertainment,Ticketmaster,-19.69
+6,03-01-2025,Entertainment,Spotify,-48.38
+7,03-01-2025,Utilities,Water Dept,-92.18
+8,06-01-2025,Transportation,Lyft,-47.64
+9,07-01-2025,Transportation,Chevron,-43.3
+10,07-01-2025,Utilities,Verizon Wireless,-207.81
+11,07-01-2025,Utilities,Pacific Gas & Electric,-55.74
+12,09-01-2025,Groceries,Costco,-80.31
+13,10-01-2025,Transportation,Metro Transit,-27.52
+14,12-01-2025,Health & Fitness,Kaiser Permanente,-243.06
+15,12-01-2025,Entertainment,AMC Theatres,-37.04
+16,12-01-2025,Dining Out,Chipotle,-69.59
+17,13-01-2025,Rent/Housing,HOA Fees,-1006.52
+18,15-01-2025,Income,Payroll Deposit,1649.78
+19,15-01-2025,Groceries,Trader Joe's,-111.91
+20,15-01-2025,Income,Payroll Deposit,2100
+21,16-01-2025,Groceries,Costco,-179.88
+22,17-01-2025,Groceries,Costco,-84.17
+23,18-01-2025,Transportation,Metro Transit,-68.54
+24,21-01-2025,Dining Out,Sushi Palace,-41.88
+25,21-01-2025,Groceries,Whole Foods,-47.89
+26,22-01-2025,Groceries,Trader Joe's,-52.77
+27,22-01-2025,Utilities,Pacific Gas & Electric,-155.93
+28,25-01-2025,Dining Out,Chipotle,-89.12
+29,26-01-2025,Dining Out,Starbucks,-84.68
+30,26-01-2025,Groceries,Costco,-53.58
+31,27-01-2025,Dining Out,Local Bistro,-17.4
+32,27-01-2025,Dining Out,Chipotle,-65.51
+33,27-01-2025,Subscriptions,New York Times,-49.4
+34,27-01-2025,Dining Out,Starbucks,-76.76
+35,28-01-2025,Dining Out,Starbucks,-51.97
+36,28-01-2025,Dining Out,Sushi Palace,-88
+37,28-01-2025,Shopping,Etsy,-201.89
+38,28-01-2025,Shopping,Etsy,-114.61
+39,28-01-2025,Subscriptions,LinkedIn Premium,-14.9
+40,29-01-2025,Shopping,Amazon,-137.47
+41,29-01-2025,Income,Payroll Deposit,2100
+42,30-01-2025,Utilities,Comcast Xfinity,-161.86
+43,30-01-2025,Subscriptions,Adobe Creative Cloud,-50.39
+44,30-01-2025,Rent/Housing,HOA Fees,-1548.2
+45,31-01-2025,Transportation,ParkWhiz,-62.62
+46,01-02-2025,Rent/Housing,HOA Fees,-1352.45
+47,01-02-2025,Groceries,Whole Foods,-137.26
+48,01-02-2025,Health & Fitness,Planet Fitness,-29.84
+49,01-02-2025,Rent/Housing,Greenfield Apartments,-1450
+50,03-02-2025,Rent/Housing,Greenfield Apartments,-1346.56
+51,04-02-2025,Transportation,Lyft,-9.37
+52,06-02-2025,Groceries,Costco,-164.15
+53,06-02-2025,Shopping,Target,-70.85
+54,07-02-2025,Rent/Housing,Property Mgmt Co,-2120.35
+55,08-02-2025,Rent/Housing,HOA Fees,-1248.33
+56,09-02-2025,Dining Out,The Corner Cafe,-17.4
+57,10-02-2025,Dining Out,Chipotle,-34.82
+58,10-02-2025,Travel,Southwest Airlines,-570.29
+59,10-02-2025,Rent/Housing,Greenfield Apartments,-2255.11
+60,10-02-2025,Groceries,Safeway,-77.23
+61,11-02-2025,Entertainment,Spotify,-40.76
+62,11-02-2025,Subscriptions,LinkedIn Premium,-27.08
+63,12-02-2025,Subscriptions,LinkedIn Premium,-57.48
+64,12-02-2025,Income,Payroll Deposit,2100
+65,13-02-2025,Groceries,Kroger,-157.19
+66,13-02-2025,Subscriptions,Adobe Creative Cloud,-54.21
+67,14-02-2025,Entertainment,Ticketmaster,-19.55
+68,14-02-2025,Health & Fitness,Planet Fitness,-236.9
+69,15-02-2025,Transportation,ParkWhiz,-38.07
+70,16-02-2025,Subscriptions,New York Times,-43.75
+71,17-02-2025,Entertainment,Hulu,-46.92
+72,17-02-2025,Dining Out,Starbucks,-77.98
+73,18-02-2025,Health & Fitness,Walgreens,-31.82
+74,18-02-2025,Transportation,Lyft,-24.57
+75,18-02-2025,Transportation,Shell Gas,-61.04
+76,19-02-2025,Utilities,AT&T,-157.68
+77,20-02-2025,Groceries,Whole Foods,-40.97
+78,21-02-2025,Dining Out,Pizza Hut,-38.7
+79,22-02-2025,Health & Fitness,Walgreens,-70.27
+80,22-02-2025,Utilities,Water Dept,-94.73
+81,22-02-2025,Shopping,Best Buy,-25.38
+82,23-02-2025,Utilities,Pacific Gas & Electric,-172.31
+83,23-02-2025,Subscriptions,New York Times,-53.02
+84,23-02-2025,Subscriptions,iCloud Storage,-11.57
+85,24-02-2025,Shopping,Nike,-35.19
+86,24-02-2025,Dining Out,Local Bistro,-81.25
+87,25-02-2025,Shopping,Nike,-168.79
+88,25-02-2025,Rent/Housing,HOA Fees,-1592.96
+89,26-02-2025,Dining Out,Sushi Palace,-51.75
+90,26-02-2025,Dining Out,Sushi Palace,-61.27
+91,26-02-2025,Health & Fitness,Walgreens,-132.59
+92,26-02-2025,Income,Payroll Deposit,2100
+93,27-02-2025,Income,Freelance Client Payment,3618.55
+94,27-02-2025,Transportation,Metro Transit,-19.12
+95,28-02-2025,Entertainment,Steam,-29.86
+96,28-02-2025,Subscriptions,Dropbox,-20.1
+97,01-03-2025,Dining Out,Starbucks,-33.81
+98,01-03-2025,Rent/Housing,Greenfield Apartments,-1450
+99,02-03-2025,Subscriptions,New York Times,-5.4
+100,02-03-2025,Utilities,Comcast Xfinity,-194.28
+101,02-03-2025,Dining Out,Pizza Hut,-94.16
+102,03-03-2025,Entertainment,Steam,-9.01
+103,03-03-2025,Transportation,Lyft,-7.59
+104,04-03-2025,Transportation,Chevron,-24.53
+105,05-03-2025,Entertainment,Ticketmaster,-30.63
+106,05-03-2025,Subscriptions,Dropbox,-32.58
+107,05-03-2025,Health & Fitness,Peloton,-230.93
+108,06-03-2025,Rent/Housing,Greenfield Apartments,-2117.25
+109,06-03-2025,Entertainment,AMC Theatres,-32.12
+110,06-03-2025,Transportation,ParkWhiz,-57.57
+111,07-03-2025,Groceries,Kroger,-71.85
+112,07-03-2025,Entertainment,Steam,-19.96
+113,08-03-2025,Transportation,Chevron,-12.42
+114,10-03-2025,Subscriptions,Dropbox,-6.91
+115,11-03-2025,Groceries,Whole Foods,-26.31
+116,11-03-2025,Rent/Housing,Property Mgmt Co,-1126.44
+117,11-03-2025,Transportation,ParkWhiz,-6.06
+118,12-03-2025,Groceries,Costco,-95.19
+119,12-03-2025,Travel,Delta Airlines,-1126.73
+120,12-03-2025,Income,Payroll Deposit,2100
+121,14-03-2025,Shopping,Nordstrom,-54.94
+122,15-03-2025,Dining Out,The Corner Cafe,-31.23
+123,16-03-2025,Utilities,Verizon Wireless,-206.51
+124,16-03-2025,Utilities,AT&T,-191.45
+125,16-03-2025,Transportation,Uber,-53.48
+126,17-03-2025,Transportation,ParkWhiz,-40.53
+127,17-03-2025,Subscriptions,Adobe Creative Cloud,-24.36
+128,17-03-2025,Health & Fitness,Walgreens,-194.6
+129,18-03-2025,Dining Out,Starbucks,-23.12
+130,18-03-2025,Health & Fitness,CVS Pharmacy,-211.38
+131,18-03-2025,Dining Out,The Corner Cafe,-79.34
+132,18-03-2025,Entertainment,Steam,-19.96
+133,19-03-2025,Entertainment,Netflix,-30.76
+134,19-03-2025,Dining Out,Pizza Hut,-21.3
+135,19-03-2025,Groceries,Trader Joe's,-87.12
+136,20-03-2025,Shopping,Best Buy,-160.94
+137,20-03-2025,Transportation,ParkWhiz,-68.38
+138,21-03-2025,Shopping,Amazon,-166.32
+139,21-03-2025,Shopping,Nordstrom,-118.78
+140,22-03-2025,Entertainment,Spotify,-8.19
+141,22-03-2025,Shopping,Etsy,-146.15
+142,22-03-2025,Entertainment,Ticketmaster,-54.22
+143,22-03-2025,Transportation,Uber,-23.7
+144,22-03-2025,Transportation,Lyft,-26.47
+145,23-03-2025,Rent/Housing,Greenfield Apartments,-2059.6
+146,23-03-2025,Utilities,AT&T,-31
+147,23-03-2025,Travel,Airbnb,-439.76
+148,24-03-2025,Transportation,Shell Gas,-25.78
+149,24-03-2025,Entertainment,Ticketmaster,-43.1
+150,24-03-2025,Entertainment,Hulu,-50.54
+151,25-03-2025,Subscriptions,LinkedIn Premium,-7.19
+152,25-03-2025,Transportation,Chevron,-21.4
+153,25-03-2025,Dining Out,The Corner Cafe,-26.36
+154,25-03-2025,Travel,Marriott Hotels,-933.28
+155,26-03-2025,Shopping,Etsy,-100.69
+156,26-03-2025,Shopping,Nike,-248.62
+157,26-03-2025,Income,Payroll Deposit,2100
+158,28-03-2025,Entertainment,Hulu,-22.84
+159,28-03-2025,Dining Out,Pizza Hut,-69.67
+160,28-03-2025,Groceries,Safeway,-83.28
+161,28-03-2025,Entertainment,Spotify,-18.63
+162,29-03-2025,Subscriptions,Dropbox,-15.3
+163,29-03-2025,Income,Interest Payment,2697.13
+164,29-03-2025,Groceries,Safeway,-83.64
+165,30-03-2025,Entertainment,Spotify,-50.69
+166,30-03-2025,Travel,Marriott Hotels,-765.38
+167,31-03-2025,Income,Interest Payment,3801.06
+168,31-03-2025,Utilities,Verizon Wireless,-96.23
+169,01-04-2025,Rent/Housing,Greenfield Apartments,-1450
+170,02-04-2025,Entertainment,AMC Theatres,-40.52
+171,03-04-2025,Shopping,Best Buy,-36.09
+172,03-04-2025,Health & Fitness,Kaiser Permanente,-129.37
+173,04-04-2025,Shopping,Best Buy,-132.64
+174,06-04-2025,Subscriptions,Dropbox,-6.75
+175,06-04-2025,Groceries,Trader Joe's,-152.24
+176,06-04-2025,Dining Out,The Corner Cafe,-34.35
+177,06-04-2025,Rent/Housing,HOA Fees,-2039.38
+178,06-04-2025,Groceries,Trader Joe's,-29.79
+179,06-04-2025,Utilities,Pacific Gas & Electric,-150.39
+180,08-04-2025,Entertainment,Steam,-26.93
+181,08-04-2025,Shopping,Nordstrom,-41.01
+182,09-04-2025,Income,Payroll Deposit,2100
+183,10-04-2025,Subscriptions,LinkedIn Premium,-11.53
+184,11-04-2025,Income,Interest Payment,4141.41
+185,11-04-2025,Transportation,Uber,-33.8
+186,11-04-2025,Entertainment,Steam,-10.83
+187,12-04-2025,Subscriptions,LinkedIn Premium,-8.31
+188,12-04-2025,Subscriptions,New York Times,-53.7
+189,12-04-2025,Utilities,Comcast Xfinity,-192.54
+190,13-04-2025,Groceries,Kroger,-117.49
+191,13-04-2025,Subscriptions,LinkedIn Premium,-37.82
+192,13-04-2025,Groceries,Kroger,-176.43
+193,13-04-2025,Transportation,ParkWhiz,-20.13
+194,13-04-2025,Shopping,Best Buy,-253.9
+195,14-04-2025,Groceries,Safeway,-154.33
+196,15-04-2025,Transportation,Lyft,-14.07
+197,15-04-2025,Travel,Marriott Hotels,-1188.55
+198,15-04-2025,Transportation,Chevron,-10.81
+199,16-04-2025,Entertainment,Spotify,-42.51
+200,16-04-2025,Rent/Housing,Property Mgmt Co,-2211.18
+201,17-04-2025,Entertainment,Spotify,-45.31
+202,19-04-2025,Health & Fitness,Planet Fitness,-131.84
+203,19-04-2025,Groceries,Kroger,-150.68
+204,20-04-2025,Transportation,Uber,-5.6
+205,21-04-2025,Rent/Housing,Property Mgmt Co,-1236.37
+206,21-04-2025,Transportation,Metro Transit,-5.53
+207,22-04-2025,Groceries,Kroger,-135.16
+208,22-04-2025,Dining Out,Starbucks,-75.85
+209,23-04-2025,Utilities,Pacific Gas & Electric,-99.99
+210,23-04-2025,Dining Out,The Corner Cafe,-29.07
+211,23-04-2025,Income,Payroll Deposit,2100
+212,24-04-2025,Travel,Enterprise Rent-A-Car,-671.1
+213,25-04-2025,Travel,Southwest Airlines,-708.22
+214,26-04-2025,Dining Out,Local Bistro,-24.4
+215,26-04-2025,Subscriptions,Dropbox,-35.23
+216,27-04-2025,Travel,Southwest Airlines,-184.39
+217,27-04-2025,Entertainment,Spotify,-9.2
+218,27-04-2025,Entertainment,Hulu,-20.33
+219,27-04-2025,Shopping,Best Buy,-77.01
+220,28-04-2025,Subscriptions,LinkedIn Premium,-58.01
+221,28-04-2025,Health & Fitness,Peloton,-113.25
+222,28-04-2025,Income,Interest Payment,2045.47
+223,29-04-2025,Transportation,Uber,-63.13
+224,30-04-2025,Income,Freelance Client Payment,2902.19
+225,30-04-2025,Entertainment,Netflix,-18.12
+226,01-05-2025,Rent/Housing,Greenfield Apartments,-1450
+227,04-05-2025,Groceries,Costco,-142.46
+228,04-05-2025,Transportation,Shell Gas,-21.34
+229,04-05-2025,Groceries,Trader Joe's,-129.77
+230,05-05-2025,Utilities,Pacific Gas & Electric,-135.91
+231,06-05-2025,Groceries,Kroger,-60.52
+232,07-05-2025,Groceries,Trader Joe's,-38.1
+233,07-05-2025,Income,Payroll Deposit,2100
+234,08-05-2025,Subscriptions,iCloud Storage,-41.49
+235,09-05-2025,Groceries,Safeway,-55.19
+236,10-05-2025,Entertainment,Netflix,-43.94
+237,10-05-2025,Groceries,Safeway,-158.06
+238,10-05-2025,Health & Fitness,Kaiser Permanente,-50.07
+239,11-05-2025,Entertainment,Steam,-43.35
+240,14-05-2025,Groceries,Trader Joe's,-70.04
+241,14-05-2025,Subscriptions,LinkedIn Premium,-8.43
+242,15-05-2025,Groceries,Costco,-70.57
+243,16-05-2025,Groceries,Whole Foods,-93.67
+244,17-05-2025,Shopping,Etsy,-85.09
+245,17-05-2025,Shopping,Amazon,-242.13
+246,17-05-2025,Dining Out,Sushi Palace,-75.29
+247,18-05-2025,Rent/Housing,Greenfield Apartments,-2308.4
+248,18-05-2025,Subscriptions,LinkedIn Premium,-9.66
+249,19-05-2025,Health & Fitness,CVS Pharmacy,-33.33
+250,19-05-2025,Income,Freelance Client Payment,1240.66
+251,20-05-2025,Subscriptions,LinkedIn Premium,-46.05
+252,20-05-2025,Entertainment,Steam,-23.41
+253,21-05-2025,Income,Interest Payment,3339.64
+254,21-05-2025,Income,Payroll Deposit,2100
+255,22-05-2025,Shopping,Target,-349.09
+256,24-05-2025,Rent/Housing,Greenfield Apartments,-1177.17
+257,24-05-2025,Income,Interest Payment,1727.4
+258,24-05-2025,Travel,Marriott Hotels,-628.4
+259,24-05-2025,Groceries,Kroger,-31.81
+260,25-05-2025,Entertainment,Netflix,-37.05
+261,25-05-2025,Dining Out,Local Bistro,-47.11
+262,26-05-2025,Transportation,ParkWhiz,-30.53
+263,26-05-2025,Shopping,Nike,-336.8
+264,27-05-2025,Subscriptions,New York Times,-32.37
+265,27-05-2025,Health & Fitness,Planet Fitness,-238.67
+266,28-05-2025,Transportation,Lyft,-24.55
+267,28-05-2025,Entertainment,Netflix,-57.88
+268,30-05-2025,Shopping,Best Buy,-334.57
+269,30-05-2025,Groceries,Aldi,-157.57
+270,01-06-2025,Groceries,Trader Joe's,-68.15
+271,01-06-2025,Entertainment,Hulu,-57.7
+272,01-06-2025,Rent/Housing,Greenfield Apartments,-1450
+273,02-06-2025,Shopping,Amazon,-195.15
+274,03-06-2025,Transportation,Shell Gas,-52.04
+275,03-06-2025,Groceries,Safeway,-50.58
+276,04-06-2025,Dining Out,The Corner Cafe,-28.13
+277,04-06-2025,Income,Payroll Deposit,2100
+278,05-06-2025,Shopping,Nordstrom,-279.41
+279,05-06-2025,Utilities,Verizon Wireless,-167.26
+280,06-06-2025,Dining Out,Starbucks,-28.12
+281,06-06-2025,Rent/Housing,HOA Fees,-1706.48
+282,07-06-2025,Utilities,Pacific Gas & Electric,-153.06
+283,07-06-2025,Health & Fitness,Planet Fitness,-152.03
+284,07-06-2025,Income,Payroll Deposit,803.54
+285,07-06-2025,Shopping,Nordstrom,-276.52
+286,08-06-2025,Groceries,Costco,-38.79
+287,08-06-2025,Groceries,Aldi,-98.72
+288,08-06-2025,Dining Out,Starbucks,-95
+289,09-06-2025,Transportation,Uber,-62.83
+290,11-06-2025,Income,Payroll Deposit,519.17
+291,11-06-2025,Groceries,Trader Joe's,-168.36
+292,11-06-2025,Health & Fitness,Peloton,-50.05
+293,13-06-2025,Subscriptions,Dropbox,-18.65
+294,13-06-2025,Transportation,Metro Transit,-16.34
+295,14-06-2025,Entertainment,Hulu,-10.75
+296,15-06-2025,Subscriptions,New York Times,-13.41
+297,18-06-2025,Health & Fitness,Peloton,-229.24
+298,18-06-2025,Dining Out,Pizza Hut,-21.31
+299,18-06-2025,Dining Out,Pizza Hut,-54.69
+300,18-06-2025,Rent/Housing,Greenfield Apartments,-1915.71
+301,18-06-2025,Subscriptions,Adobe Creative Cloud,-38.57
+302,18-06-2025,Income,Payroll Deposit,2100
+303,19-06-2025,Transportation,Lyft,-9.64
+304,19-06-2025,Income,Interest Payment,3493.46
+305,19-06-2025,Income,Interest Payment,2841.25
+306,19-06-2025,Transportation,Uber,-29.17
+307,21-06-2025,Utilities,Verizon Wireless,-175.71
+308,22-06-2025,Rent/Housing,HOA Fees,-1635.89
+309,23-06-2025,Health & Fitness,Walgreens,-200.5
+310,23-06-2025,Travel,Marriott Hotels,-720.6
+311,25-06-2025,Shopping,Amazon,-338.51
+312,25-06-2025,Groceries,Costco,-16.56
+313,26-06-2025,Income,Payroll Deposit,2366.83
+314,27-06-2025,Shopping,Target,-175.47
+315,28-06-2025,Entertainment,Spotify,-44.15
+316,29-06-2025,Income,Freelance Client Payment,2632.11
+317,29-06-2025,Travel,Airbnb,-991.13
+318,29-06-2025,Travel,Enterprise Rent-A-Car,-1065.28
+319,29-06-2025,Entertainment,Hulu,-45.79
+320,30-06-2025,Dining Out,Sushi Palace,-84.76
+321,01-07-2025,Rent/Housing,Greenfield Apartments,-1450
+322,02-07-2025,Income,Payroll Deposit,2100
+323,03-07-2025,Dining Out,Local Bistro,-27.79
+324,03-07-2025,Health & Fitness,Walgreens,-203.48
+325,03-07-2025,Travel,Enterprise Rent-A-Car,-817.08
+326,04-07-2025,Health & Fitness,Walgreens,-145.82
+327,04-07-2025,Shopping,Amazon,-133.28
+328,04-07-2025,Shopping,Amazon,-156.41
+329,04-07-2025,Utilities,Pacific Gas & Electric,-84.55
+330,05-07-2025,Subscriptions,Dropbox,-13.48
+331,06-07-2025,Groceries,Kroger,-155.41
+332,06-07-2025,Utilities,AT&T,-95.46
+333,09-07-2025,Dining Out,Local Bistro,-18.4
+334,10-07-2025,Groceries,Kroger,-145.01
+335,10-07-2025,Transportation,Chevron,-45.93
+336,11-07-2025,Subscriptions,Adobe Creative Cloud,-48.97
+337,13-07-2025,Dining Out,Pizza Hut,-60.8
+338,14-07-2025,Transportation,Chevron,-57.49
+339,14-07-2025,Dining Out,Sushi Palace,-86.26
+340,14-07-2025,Entertainment,Ticketmaster,-44.66
+341,14-07-2025,Entertainment,Netflix,-16.65
+342,15-07-2025,Travel,Delta Airlines,-658.62
+343,15-07-2025,Utilities,AT&T,-57.48
+344,15-07-2025,Transportation,Uber,-53.96
+345,15-07-2025,Utilities,Verizon Wireless,-47.57
+346,16-07-2025,Income,Payroll Deposit,2100
+347,17-07-2025,Transportation,Metro Transit,-48.84
+348,19-07-2025,Utilities,Water Dept,-198.37
+349,19-07-2025,Entertainment,Netflix,-31.65
+350,20-07-2025,Rent/Housing,Property Mgmt Co,-1790.71
+351,21-07-2025,Health & Fitness,Peloton,-174.85
+352,22-07-2025,Transportation,ParkWhiz,-43.34
+353,22-07-2025,Transportation,Uber,-14.52
+354,23-07-2025,Travel,Airbnb,-925.56
+355,24-07-2025,Health & Fitness,Walgreens,-241.9
+356,24-07-2025,Shopping,Best Buy,-48.72
+357,25-07-2025,Dining Out,Pizza Hut,-73.71
+358,25-07-2025,Shopping,Etsy,-86.24
+359,25-07-2025,Entertainment,AMC Theatres,-38.18
+360,26-07-2025,Income,Freelance Client Payment,636.84
+361,28-07-2025,Rent/Housing,Property Mgmt Co,-2039.99
+362,29-07-2025,Transportation,ParkWhiz,-44.29
+363,30-07-2025,Entertainment,Ticketmaster,-29.3
+364,30-07-2025,Shopping,Amazon,-249.61
+365,30-07-2025,Income,Payroll Deposit,2100
+366,31-07-2025,Subscriptions,New York Times,-48.17
+367,01-08-2025,Subscriptions,New York Times,-8.77
+368,01-08-2025,Rent/Housing,Greenfield Apartments,-1450
+369,07-08-2025,Utilities,Water Dept,-114.01
+370,09-08-2025,Rent/Housing,HOA Fees,-2216.56
+371,09-08-2025,Income,Interest Payment,2732.22
+372,11-08-2025,Groceries,Whole Foods,-147.77
+373,11-08-2025,Shopping,Etsy,-243.43
+374,12-08-2025,Rent/Housing,Greenfield Apartments,-1745.95
+375,13-08-2025,Dining Out,Sushi Palace,-41.01
+376,13-08-2025,Income,Payroll Deposit,2100
+377,14-08-2025,Travel,Enterprise Rent-A-Car,-975.85
+378,15-08-2025,Utilities,Pacific Gas & Electric,-47.68
+379,15-08-2025,Subscriptions,LinkedIn Premium,-23.04
+380,15-08-2025,Shopping,Best Buy,-263.57
+381,15-08-2025,Travel,Enterprise Rent-A-Car,-850.18
+382,16-08-2025,Dining Out,Sushi Palace,-15.98
+383,16-08-2025,Dining Out,Chipotle,-13.37
+384,17-08-2025,Health & Fitness,Planet Fitness,-184.69
+385,19-08-2025,Groceries,Whole Foods,-126.01
+386,19-08-2025,Dining Out,Local Bistro,-89.32
+387,19-08-2025,Transportation,Shell Gas,-7.13
+388,20-08-2025,Subscriptions,LinkedIn Premium,-48.49
+389,20-08-2025,Utilities,AT&T,-76.21
+390,21-08-2025,Rent/Housing,HOA Fees,-2281.39
+391,22-08-2025,Entertainment,AMC Theatres,-50.13
+392,22-08-2025,Subscriptions,Dropbox,-19.6
+393,24-08-2025,Transportation,Uber,-26.98
+394,24-08-2025,Dining Out,Starbucks,-41.08
+395,24-08-2025,Transportation,Lyft,-17.75
+396,26-08-2025,Income,Freelance Client Payment,844.2
+397,27-08-2025,Subscriptions,New York Times,-49.72
+398,27-08-2025,Income,Payroll Deposit,2100
+399,28-08-2025,Income,Freelance Client Payment,763.37
+400,28-08-2025,Dining Out,Pizza Hut,-94.43
+401,28-08-2025,Groceries,Kroger,-118.22
+402,29-08-2025,Utilities,Pacific Gas & Electric,-165.57
+403,29-08-2025,Travel,Delta Airlines,-771.55
+404,30-08-2025,Groceries,Kroger,-97.83
+405,30-08-2025,Transportation,ParkWhiz,-28.37
+406,31-08-2025,Subscriptions,New York Times,-55.92
+407,31-08-2025,Utilities,Pacific Gas & Electric,-177.37
+408,01-09-2025,Dining Out,Chipotle,-39.17
+409,01-09-2025,Utilities,Pacific Gas & Electric,-108.06
+410,01-09-2025,Entertainment,Netflix,-16.29
+411,01-09-2025,Rent/Housing,Greenfield Apartments,-1450
+412,02-09-2025,Utilities,Verizon Wireless,-195.22
+413,03-09-2025,Utilities,Water Dept,-53.07
+414,03-09-2025,Travel,Airbnb,-233.75
+415,03-09-2025,Shopping,Best Buy,-229.7
+416,04-09-2025,Shopping,Amazon,-219.04
+417,04-09-2025,Shopping,Etsy,-165.46
+418,04-09-2025,Groceries,Trader Joe's,-101.52
+419,06-09-2025,Shopping,Nordstrom,-77.43
+420,06-09-2025,Travel,Enterprise Rent-A-Car,-230.18
+421,07-09-2025,Shopping,Nike,-343.28
+422,07-09-2025,Groceries,Kroger,-154.34
+423,08-09-2025,Subscriptions,New York Times,-34.38
+424,08-09-2025,Dining Out,Local Bistro,-84.64
+425,08-09-2025,Dining Out,Starbucks,-10.13
+426,08-09-2025,Entertainment,AMC Theatres,-28.69
+427,09-09-2025,Dining Out,The Corner Cafe,-86.34
+428,10-09-2025,Income,Payroll Deposit,1993.97
+429,10-09-2025,Subscriptions,Dropbox,-15.57
+430,10-09-2025,Groceries,Aldi,-63.74
+431,10-09-2025,Utilities,Pacific Gas & Electric,-98.61
+432,10-09-2025,Income,Payroll Deposit,2100
+433,11-09-2025,Utilities,AT&T,-115.78
+434,12-09-2025,Travel,Southwest Airlines,-331.46
+435,12-09-2025,Entertainment,Spotify,-10.02
+436,13-09-2025,Utilities,AT&T,-172.13
+437,14-09-2025,Shopping,Nordstrom,-119.59
+438,14-09-2025,Transportation,ParkWhiz,-17.36
+439,14-09-2025,Transportation,Lyft,-69.19
+440,19-09-2025,Entertainment,Steam,-22.19
+441,21-09-2025,Dining Out,The Corner Cafe,-47.93
+442,22-09-2025,Health & Fitness,Planet Fitness,-95.16
+443,24-09-2025,Shopping,Etsy,-50.04
+444,24-09-2025,Income,Payroll Deposit,2100
+445,25-09-2025,Groceries,Trader Joe's,-159.71
+446,26-09-2025,Shopping,Nordstrom,-264.66
+447,27-09-2025,Dining Out,Local Bistro,-20.15
+448,27-09-2025,Dining Out,Sushi Palace,-8.28
+449,28-09-2025,Dining Out,The Corner Cafe,-63.18
+450,28-09-2025,Travel,Airbnb,-836.97
+451,29-09-2025,Groceries,Aldi,-50.17
+452,29-09-2025,Dining Out,Pizza Hut,-91.74
+453,29-09-2025,Groceries,Kroger,-143.95
+454,29-09-2025,Subscriptions,iCloud Storage,-5.87
+455,29-09-2025,Groceries,Trader Joe's,-171.51
+456,29-09-2025,Dining Out,Sushi Palace,-34.82
+457,01-10-2025,Income,Interest Payment,923.84
+458,01-10-2025,Rent/Housing,HOA Fees,-2116.12
+459,01-10-2025,Transportation,Chevron,-20.31
+460,01-10-2025,Rent/Housing,Greenfield Apartments,-1450
+461,02-10-2025,Utilities,Water Dept,-186.89
+462,03-10-2025,Income,Freelance Client Payment,1127.16
+463,04-10-2025,Groceries,Safeway,-88.38
+464,05-10-2025,Dining Out,Starbucks,-80.03
+465,07-10-2025,Health & Fitness,Kaiser Permanente,-132.13
+466,07-10-2025,Subscriptions,iCloud Storage,-6.59
+467,07-10-2025,Health & Fitness,Peloton,-116.09
+468,08-10-2025,Entertainment,Steam,-24.18
+469,08-10-2025,Income,Payroll Deposit,2100
+470,09-10-2025,Rent/Housing,Greenfield Apartments,-937.52
+471,09-10-2025,Health & Fitness,Walgreens,-160.42
+472,09-10-2025,Utilities,Water Dept,-149.96
+473,09-10-2025,Transportation,Lyft,-46.28
+474,10-10-2025,Entertainment,AMC Theatres,-53.42
+475,11-10-2025,Groceries,Costco,-84.89
+476,11-10-2025,Transportation,Lyft,-59.59
+477,11-10-2025,Dining Out,Starbucks,-72.26
+478,12-10-2025,Dining Out,The Corner Cafe,-44.77
+479,12-10-2025,Utilities,AT&T,-153.79
+480,13-10-2025,Entertainment,AMC Theatres,-52.54
+481,13-10-2025,Entertainment,Ticketmaster,-25.22
+482,14-10-2025,Health & Fitness,Peloton,-107.95
+483,14-10-2025,Groceries,Kroger,-98.2
+484,15-10-2025,Transportation,Uber,-65.07
+485,15-10-2025,Subscriptions,New York Times,-22.92
+486,15-10-2025,Groceries,Aldi,-72.88
+487,17-10-2025,Transportation,Uber,-20.05
+488,17-10-2025,Shopping,Target,-197.71
+489,17-10-2025,Shopping,Amazon,-308.18
+490,18-10-2025,Dining Out,Sushi Palace,-31.36
+491,19-10-2025,Income,Interest Payment,3649.31
+492,19-10-2025,Transportation,Metro Transit,-44.06
+493,20-10-2025,Income,Freelance Client Payment,1293.91
+494,22-10-2025,Transportation,Metro Transit,-13.52
+495,22-10-2025,Utilities,Comcast Xfinity,-173.62
+496,22-10-2025,Income,Payroll Deposit,2100
+497,23-10-2025,Entertainment,Ticketmaster,-46.19
+498,23-10-2025,Entertainment,Steam,-43.15
+499,23-10-2025,Subscriptions,LinkedIn Premium,-15.71
+500,24-10-2025,Dining Out,Starbucks,-74.48
+501,24-10-2025,Subscriptions,Adobe Creative Cloud,-32.39
+502,25-10-2025,Rent/Housing,Property Mgmt Co,-1964.31
+503,26-10-2025,Subscriptions,New York Times,-44.52
+504,26-10-2025,Utilities,Comcast Xfinity,-113.31
+505,27-10-2025,Transportation,Uber,-68.33
+506,27-10-2025,Subscriptions,LinkedIn Premium,-14.26
+507,28-10-2025,Groceries,Safeway,-146.36
+508,30-10-2025,Subscriptions,iCloud Storage,-59.6
+509,30-10-2025,Transportation,Chevron,-67.88
+510,30-10-2025,Income,Payroll Deposit,2863.23
+511,01-11-2025,Transportation,Metro Transit,-24.4
+512,01-11-2025,Subscriptions,New York Times,-49.76
+513,01-11-2025,Rent/Housing,Greenfield Apartments,-1450
+514,03-11-2025,Subscriptions,LinkedIn Premium,-5.43
+515,03-11-2025,Utilities,Verizon Wireless,-217.65
+516,03-11-2025,Dining Out,Sushi Palace,-94.18
+517,03-11-2025,Travel,Southwest Airlines,-873.79
+518,03-11-2025,Income,Freelance Client Payment,3936.84
+519,03-11-2025,Dining Out,Sushi Palace,-32.01
+520,03-11-2025,Groceries,Safeway,-75.65
+521,03-11-2025,Entertainment,Steam,-33.24
+522,04-11-2025,Transportation,Shell Gas,-30.73
+523,04-11-2025,Income,Freelance Client Payment,1679.97
+524,05-11-2025,Income,Interest Payment,3840.38
+525,05-11-2025,Subscriptions,Adobe Creative Cloud,-5.42
+526,05-11-2025,Income,Payroll Deposit,3637.2
+527,05-11-2025,Income,Payroll Deposit,2100
+528,06-11-2025,Shopping,Best Buy,-63.63
+529,06-11-2025,Dining Out,The Corner Cafe,-87.12
+530,07-11-2025,Income,Freelance Client Payment,1014.96
+531,08-11-2025,Shopping,Etsy,-293.47
+532,08-11-2025,Dining Out,Starbucks,-78.57
+533,08-11-2025,Utilities,Pacific Gas & Electric,-119.05
+534,08-11-2025,Dining Out,Chipotle,-90.32
+535,08-11-2025,Groceries,Safeway,-48.11
+536,08-11-2025,Dining Out,Chipotle,-21.71
+537,09-11-2025,Entertainment,Ticketmaster,-59.45
+538,11-11-2025,Groceries,Costco,-34.51
+539,15-11-2025,Dining Out,Sushi Palace,-67.69
+540,16-11-2025,Dining Out,The Corner Cafe,-20.33
+541,17-11-2025,Dining Out,Local Bistro,-60.78
+542,18-11-2025,Subscriptions,LinkedIn Premium,-8.35
+543,18-11-2025,Entertainment,AMC Theatres,-16.23
+544,18-11-2025,Rent/Housing,Property Mgmt Co,-1688.22
+545,19-11-2025,Transportation,Uber,-18.71
+546,19-11-2025,Transportation,Shell Gas,-21.96
+547,19-11-2025,Income,Payroll Deposit,2100
+548,20-11-2025,Groceries,Whole Foods,-161.16
+549,23-11-2025,Dining Out,Local Bistro,-89.03
+550,24-11-2025,Groceries,Costco,-174.65
+551,25-11-2025,Subscriptions,iCloud Storage,-36.76
+552,26-11-2025,Transportation,Lyft,-32.94
+553,26-11-2025,Utilities,AT&T,-153.85
+554,26-11-2025,Income,Payroll Deposit,1423.81
+555,27-11-2025,Income,Interest Payment,2879.07
+556,28-11-2025,Travel,Enterprise Rent-A-Car,-1108.71
+557,28-11-2025,Utilities,Pacific Gas & Electric,-89.76
+558,29-11-2025,Groceries,Whole Foods,-60.38
+559,29-11-2025,Income,Payroll Deposit,2419.13
+560,01-12-2025,Dining Out,Chipotle,-87.14
+561,01-12-2025,Shopping,Nordstrom,-292.85
+562,01-12-2025,Rent/Housing,Greenfield Apartments,-1450
+563,02-12-2025,Dining Out,Chipotle,-30.63
+564,03-12-2025,Entertainment,Ticketmaster,-25.72
+565,03-12-2025,Income,Payroll Deposit,2100
+566,04-12-2025,Dining Out,Pizza Hut,-13.22
+567,05-12-2025,Transportation,Uber,-63.85
+568,05-12-2025,Shopping,Nike,-33.79
+569,05-12-2025,Transportation,Lyft,-57.57
+570,06-12-2025,Entertainment,Hulu,-33.02
+571,06-12-2025,Health & Fitness,CVS Pharmacy,-40.3
+572,06-12-2025,Groceries,Kroger,-154.48
+573,07-12-2025,Utilities,Comcast Xfinity,-195.2
+574,08-12-2025,Groceries,Kroger,-72.41
+575,08-12-2025,Groceries,Trader Joe's,-37.61
+576,09-12-2025,Income,Interest Payment,693.75
+577,10-12-2025,Rent/Housing,Greenfield Apartments,-1325.68
+578,10-12-2025,Entertainment,Netflix,-51.15
+579,11-12-2025,Dining Out,Starbucks,-91.28
+580,11-12-2025,Subscriptions,LinkedIn Premium,-41.75
+581,12-12-2025,Dining Out,The Corner Cafe,-62.33
+582,12-12-2025,Income,Payroll Deposit,552.11
+583,13-12-2025,Shopping,Best Buy,-141.72
+584,14-12-2025,Shopping,Best Buy,-280.27
+585,16-12-2025,Rent/Housing,Property Mgmt Co,-1003.44
+586,17-12-2025,Dining Out,Sushi Palace,-87.35
+587,17-12-2025,Income,Payroll Deposit,2100
+588,18-12-2025,Transportation,Shell Gas,-44.31
+589,18-12-2025,Utilities,Pacific Gas & Electric,-184.08
+590,18-12-2025,Groceries,Costco,-33.99
+591,20-12-2025,Groceries,Trader Joe's,-113.43
+592,20-12-2025,Dining Out,Sushi Palace,-54.86
+593,20-12-2025,Income,Freelance Client Payment,3216.54
+594,21-12-2025,Shopping,Target,-94.15
+595,21-12-2025,Income,Interest Payment,790.18
+596,24-12-2025,Health & Fitness,Peloton,-56.54
+597,26-12-2025,Income,Freelance Client Payment,3909.69
+598,26-12-2025,Dining Out,The Corner Cafe,-59.15
+599,27-12-2025,Subscriptions,Dropbox,-31.23
+600,27-12-2025,Transportation,Lyft,-44.46
+601,27-12-2025,Groceries,Safeway,-114.07
+602,27-12-2025,Subscriptions,iCloud Storage,-12.34
+603,28-12-2025,Entertainment,Steam,-7.33
+604,29-12-2025,Groceries,Trader Joe's,-123.73
+605,29-12-2025,Health & Fitness,Peloton,-210.01
+606,29-12-2025,Dining Out,Pizza Hut,-53.8
+607,30-12-2025,Rent/Housing,Property Mgmt Co,-1143.98
+608,30-12-2025,Groceries,Whole Foods,-123.5
+609,31-12-2025,Income,Payroll Deposit,2100
+610,01-01-2026,Rent/Housing,Greenfield Apartments,-1450
+611,02-01-2026,Groceries,Costco,-175.4
+612,02-01-2026,Entertainment,Steam,-11.64
+613,03-01-2026,Groceries,Trader Joe's,-77.69
+614,03-01-2026,Groceries,Whole Foods,-77.93
+615,03-01-2026,Income,Freelance Client Payment,2514.52
+616,03-01-2026,Shopping,Nike,-191.44
+617,04-01-2026,Travel,Delta Airlines,-965.61
+618,05-01-2026,Dining Out,Local Bistro,-16.12
+619,06-01-2026,Groceries,Aldi,-63.37
+620,06-01-2026,Subscriptions,Dropbox,-50.76
+621,06-01-2026,Health & Fitness,Walgreens,-136.76
+622,07-01-2026,Health & Fitness,CVS Pharmacy,-36.85
+623,08-01-2026,Health & Fitness,Peloton,-156.35
+624,08-01-2026,Groceries,Costco,-120.19
+625,08-01-2026,Groceries,Whole Foods,-22.59
+626,09-01-2026,Entertainment,Steam,-6.84
+627,10-01-2026,Shopping,Target,-78.27
+628,10-01-2026,Shopping,Target,-310.03
+629,11-01-2026,Subscriptions,Adobe Creative Cloud,-19.73
+630,12-01-2026,Rent/Housing,Property Mgmt Co,-1309.82
+631,13-01-2026,Shopping,Nordstrom,-92.72
+632,13-01-2026,Shopping,Etsy,-264.93
+633,14-01-2026,Shopping,Nike,-125.9
+634,14-01-2026,Income,Payroll Deposit,2100
+635,16-01-2026,Subscriptions,Dropbox,-50.23
+636,17-01-2026,Shopping,Amazon,-263.16
+637,17-01-2026,Health & Fitness,Walgreens,-178.2
+638,17-01-2026,Dining Out,Starbucks,-79.66
+639,18-01-2026,Income,Freelance Client Payment,1976.27
+640,18-01-2026,Groceries,Costco,-78.84
+641,18-01-2026,Utilities,Comcast Xfinity,-116.45
+642,18-01-2026,Groceries,Whole Foods,-98.45
+643,20-01-2026,Entertainment,Ticketmaster,-42.25
+644,20-01-2026,Health & Fitness,Planet Fitness,-95.39
+645,20-01-2026,Subscriptions,iCloud Storage,-39.53
+646,21-01-2026,Groceries,Costco,-102.53
+647,21-01-2026,Entertainment,Netflix,-46.74
+648,22-01-2026,Entertainment,Ticketmaster,-46.96
+649,22-01-2026,Shopping,Nike,-162.5
+650,23-01-2026,Utilities,AT&T,-53.72
+651,24-01-2026,Dining Out,Sushi Palace,-65.85
+652,24-01-2026,Dining Out,Sushi Palace,-36.44
+653,24-01-2026,Transportation,Uber,-42.28
+654,25-01-2026,Entertainment,Hulu,-52.26
+655,25-01-2026,Rent/Housing,HOA Fees,-1829.6
+656,25-01-2026,Shopping,Target,-241.1
+657,25-01-2026,Shopping,Best Buy,-296.15
+658,26-01-2026,Groceries,Safeway,-137.88
+659,26-01-2026,Groceries,Safeway,-170.36
+660,27-01-2026,Dining Out,Starbucks,-14.87
+661,28-01-2026,Transportation,ParkWhiz,-28.81
+662,28-01-2026,Shopping,Nike,-212.78
+663,28-01-2026,Income,Payroll Deposit,2100
+664,29-01-2026,Groceries,Trader Joe's,-62.88
+665,30-01-2026,Subscriptions,LinkedIn Premium,-48.14
+666,31-01-2026,Groceries,Safeway,-30.59
+667,31-01-2026,Shopping,Nike,-262.72
+668,01-02-2026,Rent/Housing,Greenfield Apartments,-1450
+669,03-02-2026,Dining Out,Pizza Hut,-28.92
+670,04-02-2026,Dining Out,Sushi Palace,-8.19
+671,05-02-2026,Dining Out,Starbucks,-54.67
+672,06-02-2026,Entertainment,AMC Theatres,-58.22
+673,06-02-2026,Rent/Housing,Property Mgmt Co,-1795.46
+674,07-02-2026,Rent/Housing,Property Mgmt Co,-1077.95
+675,09-02-2026,Travel,Airbnb,-181.14
+676,09-02-2026,Health & Fitness,Kaiser Permanente,-20.9
+677,10-02-2026,Income,Freelance Client Payment,3176.14
+678,11-02-2026,Dining Out,Starbucks,-82.83
+679,11-02-2026,Entertainment,Ticketmaster,-47.3
+680,11-02-2026,Income,Payroll Deposit,2100
+681,12-02-2026,Subscriptions,New York Times,-34.12
+682,12-02-2026,Utilities,Verizon Wireless,-63.75
+683,13-02-2026,Subscriptions,Dropbox,-54.38
+684,13-02-2026,Transportation,Uber,-47.9
+685,14-02-2026,Income,Interest Payment,1920.72
+686,14-02-2026,Dining Out,The Corner Cafe,-61.3
+687,15-02-2026,Transportation,Uber,-57.33
+688,15-02-2026,Groceries,Whole Foods,-158.53
+689,15-02-2026,Shopping,Etsy,-121.5
+690,19-02-2026,Groceries,Kroger,-70.46
+691,19-02-2026,Entertainment,Ticketmaster,-28.61
+692,19-02-2026,Transportation,Lyft,-7.02
+693,20-02-2026,Rent/Housing,Property Mgmt Co,-1624.42
+694,20-02-2026,Dining Out,Pizza Hut,-82.48
+695,20-02-2026,Transportation,Chevron,-10.14
+696,21-02-2026,Entertainment,Ticketmaster,-53.63
+697,22-02-2026,Income,Payroll Deposit,737.65
+698,22-02-2026,Utilities,AT&T,-135.4
+699,23-02-2026,Entertainment,Ticketmaster,-22.01
+700,23-02-2026,Health & Fitness,Kaiser Permanente,-177.11
+701,23-02-2026,Income,Payroll Deposit,3530.17
+702,25-02-2026,Subscriptions,Dropbox,-17.85
+703,25-02-2026,Dining Out,Sushi Palace,-68.07
+704,25-02-2026,Income,Payroll Deposit,2100
+705,26-02-2026,Dining Out,The Corner Cafe,-88.43
+706,26-02-2026,Income,Payroll Deposit,1001.68
+707,27-02-2026,Rent/Housing,Greenfield Apartments,-2046.51
+708,28-02-2026,Shopping,Nike,-311.95
+709,28-02-2026,Entertainment,Spotify,-25.39
+710,01-03-2026,Groceries,Safeway,-142.49
+711,01-03-2026,Utilities,Verizon Wireless,-206.79
+712,01-03-2026,Rent/Housing,Greenfield Apartments,-1450
+713,03-03-2026,Groceries,Whole Foods,-34.54
+714,03-03-2026,Rent/Housing,Greenfield Apartments,-2050.44
+715,03-03-2026,Utilities,Pacific Gas & Electric,-136.85
+716,04-03-2026,Groceries,Safeway,-106.3
+717,05-03-2026,Dining Out,Chipotle,-46.37
+718,05-03-2026,Subscriptions,Dropbox,-34.39
+719,06-03-2026,Travel,Marriott Hotels,-881.94
+720,06-03-2026,Entertainment,Steam,-51.94
+721,06-03-2026,Shopping,Nike,-136.14
+722,07-03-2026,Dining Out,The Corner Cafe,-93.11
+723,07-03-2026,Shopping,Best Buy,-54.87
+724,09-03-2026,Dining Out,Starbucks,-62.59
+725,10-03-2026,Travel,Marriott Hotels,-376.86
+726,10-03-2026,Rent/Housing,Greenfield Apartments,-1516.21
+727,10-03-2026,Transportation,Shell Gas,-47.81
+728,11-03-2026,Income,Payroll Deposit,1506.78
+729,11-03-2026,Income,Payroll Deposit,2100
+730,12-03-2026,Utilities,AT&T,-130.88
+731,13-03-2026,Groceries,Kroger,-154.8
+732,15-03-2026,Subscriptions,Adobe Creative Cloud,-24.1
+733,15-03-2026,Utilities,Water Dept,-30.13
+734,16-03-2026,Subscriptions,New York Times,-29.73
+735,16-03-2026,Groceries,Aldi,-80.62
+736,16-03-2026,Subscriptions,Dropbox,-24.33
+737,17-03-2026,Shopping,Etsy,-197.86
+738,17-03-2026,Dining Out,Pizza Hut,-17.9
+739,17-03-2026,Entertainment,Netflix,-5.43
+740,18-03-2026,Groceries,Whole Foods,-29.4
+741,21-03-2026,Transportation,Uber,-20.89
+742,22-03-2026,Rent/Housing,Property Mgmt Co,-1067.33
+743,24-03-2026,Subscriptions,Adobe Creative Cloud,-22.06
+744,25-03-2026,Utilities,Verizon Wireless,-120.47
+745,25-03-2026,Income,Payroll Deposit,2100
+746,26-03-2026,Groceries,Whole Foods,-131.76
+747,26-03-2026,Transportation,ParkWhiz,-7.88
+748,28-03-2026,Dining Out,Local Bistro,-67.01
+749,28-03-2026,Travel,Delta Airlines,-931.2
+750,29-03-2026,Rent/Housing,Property Mgmt Co,-1142.37
+751,30-03-2026,Travel,Enterprise Rent-A-Car,-435.37
+752,30-03-2026,Health & Fitness,Walgreens,-118.12
+753,31-03-2026,Groceries,Costco,-76.14
+754,31-03-2026,Income,Payroll Deposit,2313.99
+755,31-03-2026,Subscriptions,Dropbox,-14.17
+756,31-03-2026,Shopping,Nordstrom,-177.19
+757,01-04-2026,Groceries,Kroger,-43.49
+758,01-04-2026,Subscriptions,New York Times,-33.57
+759,01-04-2026,Rent/Housing,Greenfield Apartments,-1450
+760,02-04-2026,Subscriptions,LinkedIn Premium,-28.47
+761,02-04-2026,Entertainment,Hulu,-21.26
+762,05-04-2026,Transportation,Lyft,-17.36
+763,05-04-2026,Dining Out,The Corner Cafe,-13.53
+764,05-04-2026,Dining Out,The Corner Cafe,-50.99
+765,05-04-2026,Utilities,AT&T,-84.14
+766,06-04-2026,Dining Out,The Corner Cafe,-82.95
+767,06-04-2026,Subscriptions,Adobe Creative Cloud,-38.28
+768,06-04-2026,Dining Out,Local Bistro,-63.88
+769,07-04-2026,Entertainment,Netflix,-39.88
+770,08-04-2026,Shopping,Etsy,-211.85
+771,08-04-2026,Income,Payroll Deposit,2100
+772,10-04-2026,Transportation,Uber,-29.71
+773,10-04-2026,Travel,Airbnb,-474.03
+774,10-04-2026,Shopping,Etsy,-190.39
+775,11-04-2026,Groceries,Safeway,-103.53
+776,13-04-2026,Groceries,Kroger,-31.45
+777,13-04-2026,Rent/Housing,Property Mgmt Co,-1935.47
+778,13-04-2026,Entertainment,AMC Theatres,-9.75
+779,14-04-2026,Transportation,Chevron,-46.53
+780,14-04-2026,Subscriptions,Adobe Creative Cloud,-24.14
+781,14-04-2026,Travel,Airbnb,-268.39
+782,15-04-2026,Dining Out,The Corner Cafe,-51.43
+783,16-04-2026,Shopping,Best Buy,-226.1
+784,16-04-2026,Transportation,Chevron,-46.46
+785,16-04-2026,Groceries,Costco,-144.34
+786,17-04-2026,Utilities,Comcast Xfinity,-67.92
+787,18-04-2026,Groceries,Costco,-85.72
+788,19-04-2026,Dining Out,Sushi Palace,-23.96
+789,19-04-2026,Subscriptions,LinkedIn Premium,-32.89
+790,19-04-2026,Shopping,Nike,-201.73
+791,19-04-2026,Entertainment,Ticketmaster,-28.45
+792,20-04-2026,Groceries,Trader Joe's,-176.45
+793,21-04-2026,Transportation,Chevron,-20.85
+794,21-04-2026,Rent/Housing,Greenfield Apartments,-1853.11
+795,21-04-2026,Dining Out,Sushi Palace,-44.16
+796,22-04-2026,Transportation,ParkWhiz,-5.61
+797,22-04-2026,Income,Payroll Deposit,2100
+798,23-04-2026,Travel,Delta Airlines,-437.41
+799,23-04-2026,Dining Out,Chipotle,-22.3
+800,24-04-2026,Shopping,Etsy,-204.57
+801,24-04-2026,Dining Out,Sushi Palace,-94.65
+802,25-04-2026,Subscriptions,Adobe Creative Cloud,-26.16
+803,25-04-2026,Health & Fitness,Planet Fitness,-214.25
+804,26-04-2026,Groceries,Trader Joe's,-109.72
+805,26-04-2026,Transportation,Metro Transit,-20.55
+806,26-04-2026,Income,Payroll Deposit,3307.71
+807,26-04-2026,Utilities,Pacific Gas & Electric,-182.54
+808,27-04-2026,Dining Out,Chipotle,-43.54
+809,27-04-2026,Travel,Delta Airlines,-517.31
+810,27-04-2026,Transportation,Chevron,-43.84
+811,28-04-2026,Shopping,Nordstrom,-196.74
+812,28-04-2026,Shopping,Etsy,-242.2
+813,29-04-2026,Dining Out,Starbucks,-11.33
+814,30-04-2026,Dining Out,Pizza Hut,-19.51
+815,30-04-2026,Subscriptions,New York Times,-18.12
+816,30-04-2026,Entertainment,Ticketmaster,-26.9
+817,30-04-2026,Dining Out,Local Bistro,-40.75
+818,01-05-2026,Shopping,Target,-243.52
+819,01-05-2026,Rent/Housing,Greenfield Apartments,-1450
+820,02-05-2026,Travel,Marriott Hotels,-223.8
+821,02-05-2026,Transportation,Lyft,-63.58
+822,03-05-2026,Shopping,Nordstrom,-327.91
+823,03-05-2026,Shopping,Nike,-138.24
+824,06-05-2026,Income,Freelance Client Payment,4129.03
+825,06-05-2026,Groceries,Safeway,-80.7
+826,06-05-2026,Entertainment,Steam,-41.08
+827,06-05-2026,Dining Out,The Corner Cafe,-94.96
+828,06-05-2026,Shopping,Amazon,-162.68
+829,06-05-2026,Income,Payroll Deposit,2100
+830,10-05-2026,Entertainment,Spotify,-59.97
+831,10-05-2026,Groceries,Aldi,-120.23
+832,10-05-2026,Dining Out,Local Bistro,-94.8
+833,11-05-2026,Rent/Housing,Property Mgmt Co,-1823.87
+834,12-05-2026,Entertainment,Ticketmaster,-36.79
+835,13-05-2026,Groceries,Aldi,-54.27
+836,13-05-2026,Groceries,Whole Foods,-42.44
+837,13-05-2026,Health & Fitness,Planet Fitness,-75.5
+838,13-05-2026,Dining Out,Local Bistro,-90.45
+839,14-05-2026,Transportation,Chevron,-23.54
+840,14-05-2026,Dining Out,Local Bistro,-67
+841,15-05-2026,Entertainment,Hulu,-44.53
+842,16-05-2026,Groceries,Whole Foods,-133.81
+843,16-05-2026,Transportation,ParkWhiz,-18.47
+844,16-05-2026,Travel,Airbnb,-368.21
+845,16-05-2026,Entertainment,Spotify,-12.7
+846,17-05-2026,Transportation,ParkWhiz,-24.41
+847,18-05-2026,Travel,Marriott Hotels,-853.48
+848,18-05-2026,Income,Payroll Deposit,2860.12
+849,18-05-2026,Entertainment,AMC Theatres,-45.42
+850,19-05-2026,Dining Out,Pizza Hut,-45.92
+851,20-05-2026,Income,Payroll Deposit,2100
+852,21-05-2026,Subscriptions,New York Times,-30.52
+853,22-05-2026,Shopping,Etsy,-181.85
+854,23-05-2026,Rent/Housing,HOA Fees,-1540.8
+855,24-05-2026,Subscriptions,Adobe Creative Cloud,-55.08
+856,25-05-2026,Entertainment,Spotify,-32.29
+857,25-05-2026,Entertainment,AMC Theatres,-24.78
+858,26-05-2026,Dining Out,Pizza Hut,-39.47
+859,27-05-2026,Groceries,Trader Joe's,-153.05
+860,27-05-2026,Shopping,Etsy,-293.34
+861,27-05-2026,Health & Fitness,Walgreens,-37.06
+862,28-05-2026,Income,Freelance Client Payment,3987.9
+863,28-05-2026,Utilities,Verizon Wireless,-104.32
+864,29-05-2026,Shopping,Etsy,-107.41
+865,30-05-2026,Groceries,Trader Joe's,-111.39
+866,30-05-2026,Utilities,Verizon Wireless,-177.84
+867,01-06-2026,Rent/Housing,Greenfield Apartments,-1450
+868,02-06-2026,Groceries,Aldi,-33.51
+869,02-06-2026,Utilities,Pacific Gas & Electric,-140.35
+870,03-06-2026,Income,Payroll Deposit,2100
+871,04-06-2026,Rent/Housing,Property Mgmt Co,-2162.5
+872,04-06-2026,Travel,Enterprise Rent-A-Car,-960.78
+873,05-06-2026,Health & Fitness,Planet Fitness,-23.65
+874,05-06-2026,Groceries,Costco,-125.63
+875,06-06-2026,Subscriptions,iCloud Storage,-32.9
+876,07-06-2026,Income,Interest Payment,2308.66
+877,08-06-2026,Entertainment,Steam,-38.34
+878,08-06-2026,Dining Out,Local Bistro,-68.33
+879,08-06-2026,Transportation,Uber,-25.14
+880,10-06-2026,Groceries,Whole Foods,-60.01
+881,10-06-2026,Utilities,Pacific Gas & Electric,-116.15
+882,11-06-2026,Transportation,Metro Transit,-22.38
+883,12-06-2026,Subscriptions,LinkedIn Premium,-5.9
+884,12-06-2026,Shopping,Target,-268.63
+885,12-06-2026,Utilities,AT&T,-116.83
+886,15-06-2026,Groceries,Kroger,-51.11
+887,15-06-2026,Groceries,Costco,-45.7
+888,16-06-2026,Transportation,Lyft,-38.19
+889,17-06-2026,Income,Payroll Deposit,2100
+890,18-06-2026,Transportation,Shell Gas,-61.96
+891,18-06-2026,Entertainment,Steam,-48.13
+892,19-06-2026,Income,Payroll Deposit,2111.3
+893,20-06-2026,Shopping,Nordstrom,-208.45
+894,20-06-2026,Dining Out,Sushi Palace,-90.91
+895,21-06-2026,Groceries,Aldi,-94.27
+896,21-06-2026,Entertainment,AMC Theatres,-29.99
+897,23-06-2026,Groceries,Whole Foods,-137.38
+898,23-06-2026,Health & Fitness,Kaiser Permanente,-26.24
+899,24-06-2026,Dining Out,The Corner Cafe,-69.15
+900,24-06-2026,Health & Fitness,Peloton,-210.43
+901,25-06-2026,Transportation,ParkWhiz,-61.07
+902,27-06-2026,Travel,Southwest Airlines,-93.27
+903,28-06-2026,Utilities,Comcast Xfinity,-182.27
+904,28-06-2026,Transportation,Uber,-48.54
+905,28-06-2026,Rent/Housing,HOA Fees,-1114.28
+906,29-06-2026,Income,Interest Payment,2514.45
+907,29-06-2026,Rent/Housing,Property Mgmt Co,-923.6
