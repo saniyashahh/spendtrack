@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useBackendStatus } from "./hooks/useBackendStatus";
 
 import Header from "./components/Header";
 import FilterBar from "./components/FilterBar";
@@ -10,6 +11,7 @@ import TransactionTable from "./components/TransactionTable";
 import { useTransactions } from "./hooks/useTransactions";
 
 function App() {
+  const backendStatus = useBackendStatus();
   const { transactions, loading } = useTransactions();
 
   const [selectedCategory, setSelectedCategory] =
@@ -69,6 +71,10 @@ function App() {
     <div className="min-h-screen overflow-x-hidden bg-gray-100">
       <div className="mx-auto w-full max-w-[1400px] px-4 py-6 md:px-6 xl:px-10">
         <Header />
+
+        <p className="mb-4 text-sm text-gray-500">
+          Backend: {backendStatus}
+        </p>
 
         <SummaryCards
           transactions={filteredTransactions}
