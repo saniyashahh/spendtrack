@@ -4,4 +4,7 @@ export interface Transaction {
   category: string;
   merchant: string;
   amount: number;
+  description?: string;
+  createdAt?: string;
+  updatedAt?: string;
 }

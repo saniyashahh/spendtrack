@@ -1,23 +1,54 @@
-import { useMemo, useState } from "react";
-import { useBackendStatus } from "./hooks/useBackendStatus";
 
+import { useMemo, useState } from "react";
+
+import Sidebar from "./components/Sidebar";
 import Header from "./components/Header";
 import FilterBar from "./components/FilterBar";
 import SummaryCards from "./components/SummaryCards";
 import SpendingChart from "./components/SpendingChart";
 import MonthlyTrendChart from "./components/MonthlyTrendChart";
 import TransactionTable from "./components/TransactionTable";
+import AddTransactionModal from "./components/AddTransactionModal";
 
 import { useTransactions } from "./hooks/useTransactions";
 
 function App() {
-  const backendStatus = useBackendStatus();
-  const { transactions, loading } = useTransactions();
+  const { transactions, loading, addTransaction } = useTransactions();
 
-  const [selectedCategory, setSelectedCategory] =
-    useState("All");
+  const [selectedCategory, setSelectedCategory] = useState("All");
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [activePage, setActivePage] = useState("Overview");
+  
+  const categories = useMemo(() => {
+    return [
+      "All",
+      ...new Set(transactions.map((transaction) => transaction.category)),
+    ];
+  }, [transactions]);
+
+  const filteredTransactions = useMemo(() => {
+    return transactions.filter((transaction) => {
+      const transactionDate = transaction.date.slice(0, 10);
+
+      const matchesCategory =
+        selectedCategory === "All" ||
+        transaction.category === selectedCategory;
+
+      const matchesStartDate =
+        !startDate || transactionDate >= startDate;
+
+      const matchesEndDate =
+        !endDate || transactionDate <= endDate;
+
+      return (
+        matchesCategory &&
+        matchesStartDate &&
+        matchesEndDate
+      );
+    });
+  }, [transactions, selectedCategory, startDate, endDate]);
 
   const clearFilters = () => {
     setSelectedCategory("All");
@@ -25,87 +56,63 @@ function App() {
     setEndDate("");
   };
 
-  const categories = useMemo(
-    () =>
-      [...new Set(transactions.map((t) => t.category))].sort(),
-    [transactions]
-  );
-
-  const filteredTransactions = useMemo(() => {
-    return transactions.filter((transaction) => {
-      if (
-        selectedCategory !== "All" &&
-        transaction.category !== selectedCategory
-      ) {
-        return false;
-      }
-
-      const [day, month, year] =
-        transaction.date.split("-");
-
-      const date = `${year}-${month}-${day}`;
-
-      if (startDate && date < startDate) return false;
-      if (endDate && date > endDate) return false;
-
-      return true;
-    });
-  }, [
-    transactions,
-    selectedCategory,
-    startDate,
-    endDate,
-  ]);
-
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-100">
-        <h1 className="text-2xl font-semibold">
-          Loading transactions...
-        </h1>
+      <div className="flex min-h-screen items-center justify-center bg-[#F5F3ED]">
+        <p className="text-sm text-[#65716B]">
+          Loading your dashboard...
+        </p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-gray-100">
-      <div className="mx-auto w-full max-w-[1400px] px-4 py-6 md:px-6 xl:px-10">
-        <Header />
+    <div className="min-h-screen bg-[#F5F3ED]">
+      <Sidebar
+        activePage={activePage}
+        onPageChange={setActivePage}
+      />
 
-        <p className="mb-4 text-sm text-gray-500">
-          Backend: {backendStatus}
-        </p>
-
-        <SummaryCards
-          transactions={filteredTransactions}
-        />
-
-        <FilterBar
-          categories={categories}
-          selectedCategory={selectedCategory}
-          onCategoryChange={setSelectedCategory}
-          startDate={startDate}
-          endDate={endDate}
-          onStartDateChange={setStartDate}
-          onEndDateChange={setEndDate}
-          onClearFilters={clearFilters}
-        />
-
-        <div className="mb-8 grid grid-cols-1 gap-6 xl:grid-cols-2">
-          <SpendingChart
-            transactions={filteredTransactions}
+      <main className="min-h-screen px-5 py-7 lg:ml-64 lg:px-10 lg:py-9">
+        <div className="mx-auto max-w-7xl">
+          <Header
+            onAddTransaction={() => setIsAddModalOpen(true)}
           />
 
-          <MonthlyTrendChart
-            transactions={filteredTransactions}
-          />
+          <section className="mb-8">
+            <SummaryCards transactions={filteredTransactions} />
+          </section>
+
+          <section className="mb-8">
+            <FilterBar
+              categories={categories}
+              selectedCategory={selectedCategory}
+              startDate={startDate}
+              endDate={endDate}
+              onCategoryChange={setSelectedCategory}
+              onStartDateChange={setStartDate}
+              onEndDateChange={setEndDate}
+              onClearFilters={clearFilters}
+            />
+          </section>
+
+          <section className="mb-8 grid grid-cols-1 gap-6 xl:grid-cols-2">
+            <SpendingChart transactions={filteredTransactions} />
+            <MonthlyTrendChart transactions={filteredTransactions} />
+          </section>
+
+          <section>
+            <TransactionTable transactions={filteredTransactions} />
+          </section>
         </div>
+      </main>
 
-        <TransactionTable
-          key={`${selectedCategory}-${startDate}-${endDate}`}
-          transactions={filteredTransactions}
+      {isAddModalOpen && (
+        <AddTransactionModal
+          onClose={() => setIsAddModalOpen(false)}
+          onSubmit={addTransaction}
         />
-      </div>
+      )}
     </div>
   );
 }
