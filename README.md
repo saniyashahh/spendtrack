@@ -1,47 +1,151 @@
 # Personal Finance Dashboard
 
-A responsive personal finance dashboard built with React, TypeScript and Vite. The application reads transaction data from a CSV file and provides insights into income, expenses and spending trends.
+A full-stack personal finance management dashboard built with React, TypeScript and Node.js. It helps users track income and expenses, visualize spending patterns, and manage transactions through an interactive interface backed by a PostgreSQL database.
 
 ## Features
 
-- Sort transactions by date and amount
-- Filter transactions by category and date range
-- Summary cards for Total Income, Total Expenses and Net Balance
-- Spending breakdown by category (Donut Chart)
-- Monthly spending trend (Line Chart)
-- Paginated transaction table
-- Loading and empty states
-- Responsive design for desktop and mobile
+- **Financial Overview** – View total income, expenses and net balance.
+- **Transaction Management** – Add and delete transactions.
+- **Spending Breakdown** – Visualize expenses across categories using donut charts.
+- **Monthly Spending Trends** – Track spending patterns over time with line charts.
+- **Transaction Filtering** – Filter records by category and date range.
+- **Transaction Sorting** – Sort transactions by date and amount.
+- **Paginated Transaction Table** – Browse transaction records efficiently.
+- **Persistent Storage** – Store transaction data in PostgreSQL.
+- **Responsive UI** – Clean interface designed for desktop and mobile screens.
 
 ## Tech Stack
 
-- React
+### Frontend
+- React 19
 - TypeScript
 - Vite
 - Tailwind CSS
 - Recharts
-- PapaParse
 
-## Running the project
+### Backend
+- Node.js
+- Express.js
+- TypeScript
+- Prisma ORM
 
-Install dependencies:
+### Database
+- PostgreSQL
+
+### Development Tools
+- Git & GitHub
+- Postman
+- npm
+
+## Project Structure
+
+```text
+finance-dashboard/
+├── backend/
+│   ├── prisma/
+│   │   ├── migrations/
+│   │   └── schema.prisma
+│   └── src/
+│       ├── lib/
+│       └── index.ts
+│
+├── src/
+│   ├── components/
+│   ├── hooks/
+│   ├── types/
+│   └── App.tsx
+│
+├── public/
+├── package.json
+└── README.md
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- PostgreSQL
+- npm
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/saniyashahh/personal-finance-dashboard.git
+cd personal-finance-dashboard
+```
+
+### 2. Install frontend dependencies
 
 ```bash
 npm install
 ```
 
-Start the development server:
+### 3. Set up the backend
+
+```bash
+cd backend
+npm install
+```
+
+Create a `.env` file inside the `backend` directory:
+
+```env
+DATABASE_URL="postgresql://USERNAME:PASSWORD@localhost:5432/finance_dashboard"
+```
+
+Replace `USERNAME` and `PASSWORD` with your PostgreSQL credentials.
+
+### 4. Set up the database
+
+```bash
+npx prisma migrate dev
+```
+
+Generate the Prisma Client if needed:
+
+```bash
+npx prisma generate
+```
+
+### 5. Start the backend
 
 ```bash
 npm run dev
 ```
 
-Create a production build:
+The backend runs at:
+
+`http://localhost:5000`
+
+### 6. Start the frontend
+
+Open another terminal in the project root:
 
 ```bash
-npm run build
+npm run dev
 ```
 
-## Data
+Vite will provide the frontend development URL in your terminal.
 
-The application reads transaction data from the provided `transactions.csv` file. No backend or database is required.
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/health` | Check API status |
+| GET | `/api/transactions` | Retrieve transactions |
+| POST | `/api/transactions` | Create a transaction |
+| DELETE | `/api/transactions/:id` | Delete a transaction |
+
+## Future Improvements
+
+- Edit existing transactions
+- Dedicated transaction management page
+- Advanced financial analytics
+- AI-powered spending insights
+- Budget planning and expense alerts
+- Data import and export
+
+## License
+
+This project is developed for learning and portfolio purposes.
