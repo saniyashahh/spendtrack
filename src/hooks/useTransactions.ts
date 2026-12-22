@@ -1,10 +1,39 @@
 import { useEffect, useState } from "react";
 import type { Transaction } from "../types/transaction";
 
+const API_URL = "http://localhost:5000/api/transactions";
+
 type NewTransaction = Omit<
   Transaction,
   "id" | "createdAt" | "updatedAt"
 >;
+
+interface ApiResponse<T> {
+  status: string;
+  data: T;
+  message?: string;
+}
+
+async function apiRequest<T>(
+  url: string,
+  options?: RequestInit
+): Promise<T> {
+  const response = await fetch(url, options);
+
+  let result: ApiResponse<T>;
+
+  try {
+    result = await response.json();
+  } catch {
+    throw new Error("Invalid response from server");
+  }
+
+  if (!response.ok) {
+    throw new Error(result.message || "Something went wrong");
+  }
+
+  return result.data;
+}
 
 export function useTransactions() {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
@@ -15,17 +44,12 @@ export function useTransactions() {
 
     const loadTransactions = async () => {
       try {
-        const response = await fetch(
-          "http://localhost:5000/api/transactions",
+        const data = await apiRequest<Transaction[]>(
+          API_URL,
           { signal: controller.signal }
         );
 
-        if (!response.ok) {
-          throw new Error("Failed to fetch transactions");
-        }
-
-        const result = await response.json();
-        setTransactions(result.data);
+        setTransactions(data);
       } catch (error) {
         if (error instanceof Error && error.name !== "AbortError") {
           console.error("Error fetching transactions:", error);
@@ -43,8 +67,8 @@ export function useTransactions() {
   }, []);
 
   const addTransaction = async (transaction: NewTransaction) => {
-    const response = await fetch(
-      "http://localhost:5000/api/transactions",
+    const newTransaction = await apiRequest<Transaction>(
+      API_URL,
       {
         method: "POST",
         headers: {
@@ -54,28 +78,17 @@ export function useTransactions() {
       }
     );
 
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(result.message || "Failed to add transaction");
-    }
-
-    setTransactions((current) => [result.data, ...current]);
+    setTransactions((current) => [
+      newTransaction,
+      ...current,
+    ]);
   };
 
   const deleteTransaction = async (id: string) => {
-    const response = await fetch(
-      `http://localhost:5000/api/transactions/${id}`,
-      {
-        method: "DELETE",
-      }
+    await apiRequest<null>(
+      `${API_URL}/${id}`,
+      { method: "DELETE" }
     );
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(result.message || "Failed to delete transaction");
-    }
 
     setTransactions((current) =>
       current.filter((transaction) => transaction.id !== id)

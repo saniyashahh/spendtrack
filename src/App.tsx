@@ -1,4 +1,3 @@
-
 import { useMemo, useState } from "react";
 
 import Sidebar from "./components/Sidebar";
@@ -9,18 +8,24 @@ import SpendingChart from "./components/SpendingChart";
 import MonthlyTrendChart from "./components/MonthlyTrendChart";
 import TransactionTable from "./components/TransactionTable";
 import AddTransactionModal from "./components/AddTransactionModal";
+import Analytics from "./pages/Analytics";
 
 import { useTransactions } from "./hooks/useTransactions";
 
 function App() {
-  const { transactions, loading, addTransaction } = useTransactions();
+  const {
+    transactions,
+    loading,
+    addTransaction,
+    deleteTransaction,
+  } = useTransactions();
 
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [activePage, setActivePage] = useState("Overview");
-  
+
   const categories = useMemo(() => {
     return [
       "All",
@@ -75,35 +80,63 @@ function App() {
 
       <main className="min-h-screen px-5 py-7 lg:ml-64 lg:px-10 lg:py-9">
         <div className="mx-auto max-w-7xl">
+
           <Header
+            title={
+              activePage === "Transactions"
+                ? "Transactions"
+                : activePage
+            }
             onAddTransaction={() => setIsAddModalOpen(true)}
           />
 
-          <section className="mb-8">
-            <SummaryCards transactions={filteredTransactions} />
-          </section>
+          {activePage === "Overview" && (
+            <>
+              <section className="mb-8">
+                <SummaryCards transactions={filteredTransactions} />
+              </section>
 
-          <section className="mb-8">
-            <FilterBar
-              categories={categories}
-              selectedCategory={selectedCategory}
-              startDate={startDate}
-              endDate={endDate}
-              onCategoryChange={setSelectedCategory}
-              onStartDateChange={setStartDate}
-              onEndDateChange={setEndDate}
-              onClearFilters={clearFilters}
-            />
-          </section>
+              <section className="mb-8">
+                <FilterBar
+                  categories={categories}
+                  selectedCategory={selectedCategory}
+                  startDate={startDate}
+                  endDate={endDate}
+                  onCategoryChange={setSelectedCategory}
+                  onStartDateChange={setStartDate}
+                  onEndDateChange={setEndDate}
+                  onClearFilters={clearFilters}
+                />
+              </section>
 
-          <section className="mb-8 grid grid-cols-1 gap-6 xl:grid-cols-2">
-            <SpendingChart transactions={filteredTransactions} />
-            <MonthlyTrendChart transactions={filteredTransactions} />
-          </section>
+              <section className="mb-8 grid grid-cols-1 gap-6 xl:grid-cols-2">
+                <SpendingChart transactions={filteredTransactions} />
+                <MonthlyTrendChart transactions={filteredTransactions} />
+              </section>
 
-          <section>
-            <TransactionTable transactions={filteredTransactions} />
-          </section>
+              <section>
+                <TransactionTable
+                  transactions={filteredTransactions}
+                  showControls={false}
+                />
+              </section>
+            </>
+          )}
+
+          {activePage === "Transactions" && (
+            <section>
+              <TransactionTable
+                transactions={transactions}
+                onDelete={deleteTransaction}
+                showControls={true}
+              />
+            </section>
+          )}
+
+          {activePage === "Analytics" && (
+            <Analytics transactions={transactions} />
+          )}
+
         </div>
       </main>
 

@@ -39,7 +39,9 @@ function FilterBar({
             >
               <option value="All">All Categories</option>
 
-              {categories.map((category) => (
+            {categories
+              .filter((category) => category !== "All")
+              .map((category) => (
                 <option key={category} value={category}>
                   {category}
                 </option>

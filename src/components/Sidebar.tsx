@@ -7,7 +7,6 @@ const navigation = [
   { label: "Overview", icon: "◫" },
   { label: "Transactions", icon: "⇄" },
   { label: "Analytics", icon: "▥" },
-  { label: "AI Insights", icon: "✳" },
 ];
 
 export default function Sidebar({
@@ -18,10 +17,10 @@ export default function Sidebar({
     <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col bg-[#172B27] px-5 py-7 lg:flex">
       <div className="mb-12 flex items-center gap-3 px-2">
         <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#B5C9B8] font-semibold text-[#172B27]">
-          F
+          ST
         </div>
         <span className="text-xl font-semibold tracking-wide text-[#F5F3ED]">
-          Finora
+          SpendTrack
         </span>
       </div>
 

@@ -27,3 +27,16 @@ model Transaction {
   @@index([date])
   @@index([category])
 }
+
+model Budget {
+  id        String   @id @default(uuid())
+  category  String
+  month     Int
+  year      Int
+  amount    Float
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([category, month, year])
+  @@index([year, month])
+}

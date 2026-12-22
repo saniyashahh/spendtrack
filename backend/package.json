@@ -1,15 +1,12 @@
+
 {
-  "name": "backend",
+  "name": "spendtrack-backend",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "private": true,
+  "description": "REST API for SpendTrack personal finance management",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "tsx watch src/index.ts"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "dependencies": {
     "@prisma/client": "^6.19.3",
     "cors": "^2.8.6",

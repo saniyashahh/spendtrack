@@ -1,8 +1,10 @@
+
 interface HeaderProps {
+  title: string;
   onAddTransaction: () => void;
 }
 
-export default function Header({ onAddTransaction }: HeaderProps) {
+export default function Header({ title, onAddTransaction }: HeaderProps) {
   const today = new Date().toLocaleDateString("en-IN", {
     day: "numeric",
     month: "long",
@@ -14,7 +16,7 @@ export default function Header({ onAddTransaction }: HeaderProps) {
       <div>
         <p className="mb-1 text-sm text-[#7A837D]">{today}</p>
         <h1 className="text-2xl font-semibold text-[#172B27]">
-          Overview
+          {title}
         </h1>
       </div>
 
