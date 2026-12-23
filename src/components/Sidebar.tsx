@@ -7,6 +7,7 @@ const navigation = [
   { label: "Overview", icon: "◫" },
   { label: "Transactions", icon: "⇄" },
   { label: "Analytics", icon: "▥" },
+  { label: "Budgets", icon: "◷" },
 ];
 
 export default function Sidebar({

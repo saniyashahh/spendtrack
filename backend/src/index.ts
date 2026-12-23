@@ -248,6 +248,28 @@ app.put("/api/budgets/:id", async (req, res) => {
   }
 });
 
+app.delete("/api/budgets/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    await prisma.budget.delete({
+      where: { id },
+    });
+
+    res.json({
+      status: "success",
+      message: "Budget deleted successfully",
+    });
+  } catch (error) {
+    console.error("Error deleting budget:", error);
+
+    res.status(500).json({
+      status: "error",
+      message: "Failed to delete budget",
+    });
+  }
+});
+
 // Start server
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);

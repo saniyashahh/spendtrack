@@ -1,16 +1,16 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
 import Sidebar from "./components/Sidebar";
 import Header from "./components/Header";
-import FilterBar from "./components/FilterBar";
 import SummaryCards from "./components/SummaryCards";
-import SpendingChart from "./components/SpendingChart";
-import MonthlyTrendChart from "./components/MonthlyTrendChart";
 import TransactionTable from "./components/TransactionTable";
 import AddTransactionModal from "./components/AddTransactionModal";
+
 import Analytics from "./pages/Analytics";
+import Budgets from "./pages/Budgets";
 
 import { useTransactions } from "./hooks/useTransactions";
+import { useBudgets } from "./hooks/useBudgets";
 
 function App() {
   const {
@@ -20,46 +20,18 @@ function App() {
     deleteTransaction,
   } = useTransactions();
 
-  const [selectedCategory, setSelectedCategory] = useState("All");
-  const [startDate, setStartDate] = useState("");
-  const [endDate, setEndDate] = useState("");
+  const {
+    budgets,
+    loading: budgetsLoading,
+    error: budgetsError,
+    addBudget,
+    updateBudget,
+  } = useBudgets();
+
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [activePage, setActivePage] = useState("Overview");
 
-  const categories = useMemo(() => {
-    return [
-      "All",
-      ...new Set(transactions.map((transaction) => transaction.category)),
-    ];
-  }, [transactions]);
-
-  const filteredTransactions = useMemo(() => {
-    return transactions.filter((transaction) => {
-      const transactionDate = transaction.date.slice(0, 10);
-
-      const matchesCategory =
-        selectedCategory === "All" ||
-        transaction.category === selectedCategory;
-
-      const matchesStartDate =
-        !startDate || transactionDate >= startDate;
-
-      const matchesEndDate =
-        !endDate || transactionDate <= endDate;
-
-      return (
-        matchesCategory &&
-        matchesStartDate &&
-        matchesEndDate
-      );
-    });
-  }, [transactions, selectedCategory, startDate, endDate]);
-
-  const clearFilters = () => {
-    setSelectedCategory("All");
-    setStartDate("");
-    setEndDate("");
-  };
+  const recentTransactions = transactions.slice(0, 5);
 
   if (loading) {
     return (
@@ -80,43 +52,20 @@ function App() {
 
       <main className="min-h-screen px-5 py-7 lg:ml-64 lg:px-10 lg:py-9">
         <div className="mx-auto max-w-7xl">
-
           <Header
-            title={
-              activePage === "Transactions"
-                ? "Transactions"
-                : activePage
-            }
+            title={activePage}
             onAddTransaction={() => setIsAddModalOpen(true)}
           />
 
           {activePage === "Overview" && (
             <>
               <section className="mb-8">
-                <SummaryCards transactions={filteredTransactions} />
-              </section>
-
-              <section className="mb-8">
-                <FilterBar
-                  categories={categories}
-                  selectedCategory={selectedCategory}
-                  startDate={startDate}
-                  endDate={endDate}
-                  onCategoryChange={setSelectedCategory}
-                  onStartDateChange={setStartDate}
-                  onEndDateChange={setEndDate}
-                  onClearFilters={clearFilters}
-                />
-              </section>
-
-              <section className="mb-8 grid grid-cols-1 gap-6 xl:grid-cols-2">
-                <SpendingChart transactions={filteredTransactions} />
-                <MonthlyTrendChart transactions={filteredTransactions} />
+                <SummaryCards transactions={transactions} />
               </section>
 
               <section>
                 <TransactionTable
-                  transactions={filteredTransactions}
+                  transactions={recentTransactions}
                   showControls={false}
                 />
               </section>
@@ -128,7 +77,7 @@ function App() {
               <TransactionTable
                 transactions={transactions}
                 onDelete={deleteTransaction}
-                showControls={true}
+                showControls
               />
             </section>
           )}
@@ -137,6 +86,16 @@ function App() {
             <Analytics transactions={transactions} />
           )}
 
+          {activePage === "Budgets" && (
+            <Budgets
+              budgets={budgets}
+              transactions={transactions}
+              loading={budgetsLoading}
+              error={budgetsError}
+              onAddBudget={addBudget}
+              onUpdateBudget={updateBudget}
+            />
+          )}
         </div>
       </main>
 
