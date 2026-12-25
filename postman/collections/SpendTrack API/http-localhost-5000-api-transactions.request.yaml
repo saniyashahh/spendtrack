@@ -1,0 +1,21 @@
+$kind: http-request
+name: http://localhost:5000/api/transactions
+description: ""
+url: http://localhost:5000/api/transactions
+method: GET
+body:
+  type: json
+  content: "{\r
+
+    \  \"date\": \"2026-12-20\",\r
+
+    \  \"category\": \"Food\",\r
+
+    \  \"merchant\": \"Domino's\",\r
+
+    \  \"amount\": -450,\r
+
+    \  \"description\": \"Dinner\"\r
+
+    }"
+order: 1000

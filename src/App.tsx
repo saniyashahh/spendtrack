@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 
 import Sidebar from "./components/Sidebar";
@@ -26,6 +27,7 @@ function App() {
     error: budgetsError,
     addBudget,
     updateBudget,
+    deleteBudget,
   } = useBudgets();
 
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
@@ -55,6 +57,7 @@ function App() {
           <Header
             title={activePage}
             onAddTransaction={() => setIsAddModalOpen(true)}
+            showAddTransaction={activePage !== "Budgets"}
           />
 
           {activePage === "Overview" && (
@@ -94,6 +97,7 @@ function App() {
               error={budgetsError}
               onAddBudget={addBudget}
               onUpdateBudget={updateBudget}
+              onDeleteBudget={deleteBudget}
             />
           )}
         </div>

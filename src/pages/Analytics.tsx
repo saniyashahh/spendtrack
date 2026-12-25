@@ -1,3 +1,4 @@
+
 import { useMemo } from "react";
 import type { Transaction } from "../types/transaction";
 
@@ -24,10 +25,8 @@ export default function Analytics({ transactions }: AnalyticsProps) {
       if (Number.isNaN(date.getTime())) return;
 
       if (amount < 0) {
-        const expense = Math.abs(amount);
-
         categoryTotals[transaction.category] =
-          (categoryTotals[transaction.category] || 0) + expense;
+          (categoryTotals[transaction.category] || 0) + Math.abs(amount);
       }
 
       const monthKey = `${date.getFullYear()}-${String(
@@ -54,8 +53,7 @@ export default function Analytics({ transactions }: AnalyticsProps) {
       .map(([category, amount]) => ({
         category,
         amount,
-        percentage:
-          totalExpenses > 0 ? (amount / totalExpenses) * 100 : 0,
+        percentage: totalExpenses > 0 ? (amount / totalExpenses) * 100 : 0,
       }))
       .sort((a, b) => b.amount - a.amount);
 
@@ -67,10 +65,7 @@ export default function Analytics({ transactions }: AnalyticsProps) {
 
         const label = new Date(year, month - 1).toLocaleDateString(
           "en-IN",
-          {
-            month: "short",
-            year: "2-digit",
-          }
+          { month: "short", year: "2-digit" }
         );
 
         return {
@@ -90,7 +85,7 @@ export default function Analytics({ transactions }: AnalyticsProps) {
   }, [transactions]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <CategorySpending categories={categories} />
 
       <MonthlyCashFlow

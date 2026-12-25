@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import type { Budget, NewBudget } from "../types/budget";
 
@@ -98,11 +99,22 @@ export function useBudgets() {
     return updatedBudget;
   };
 
+  const deleteBudget = async (id: string) => {
+    await apiRequest<null>(`${API_URL}/${id}`, {
+      method: "DELETE",
+    });
+
+    setBudgets((current) =>
+      current.filter((budget) => budget.id !== id)
+    );
+  };
+
   return {
     budgets,
     loading,
     error,
     addBudget,
     updateBudget,
+    deleteBudget,
   };
 }

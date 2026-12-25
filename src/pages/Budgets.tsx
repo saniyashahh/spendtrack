@@ -1,3 +1,4 @@
+
 import { useMemo, useState } from "react";
 
 import type { Budget, NewBudget } from "../types/budget";
@@ -6,8 +7,6 @@ import type { Transaction } from "../types/transaction";
 import BudgetCard from "../components/budgets/BudgetCard";
 import BudgetModal from "../components/budgets/BudgetModal";
 
-import { formatCurrency } from "../utils/transactionUtils";
-
 interface BudgetsProps {
   budgets: Budget[];
   transactions: Transaction[];
@@ -15,7 +14,15 @@ interface BudgetsProps {
   error: string;
   onAddBudget: (budget: NewBudget) => Promise<unknown>;
   onUpdateBudget: (id: string, budget: NewBudget) => Promise<unknown>;
+  onDeleteBudget: (id: string) => Promise<unknown>;
 }
+
+const formatAmount = (amount: number) =>
+  new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  }).format(amount);
 
 export default function Budgets({
   budgets,
@@ -24,13 +31,35 @@ export default function Budgets({
   error,
   onAddBudget,
   onUpdateBudget,
+  onDeleteBudget,
 }: BudgetsProps) {
   const today = new Date();
+  const currentYear = today.getFullYear();
+  const maximumYear = currentYear + 1;
 
   const [month, setMonth] = useState(today.getMonth() + 1);
-  const [year, setYear] = useState(today.getFullYear());
+  const [year, setYear] = useState(currentYear);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingBudget, setEditingBudget] = useState<Budget | undefined>();
+  const [deletingBudgetId, setDeletingBudgetId] = useState<string | null>(null);
+  const [deleteError, setDeleteError] = useState("");
+
+  const isPreviousYear = year < currentYear;
+  const canManageBudgets = year >= currentYear && year <= maximumYear;
+
+  // Include every year with existing budgets, plus the current and next year.
+  const years = useMemo(() => {
+    const earliestBudgetYear = budgets.length
+      ? Math.min(...budgets.map((budget) => budget.year))
+      : currentYear - 3;
+
+    const firstYear = Math.min(currentYear - 3, earliestBudgetYear);
+
+    return Array.from(
+      { length: maximumYear - firstYear + 1 },
+      (_, index) => maximumYear - index
+    );
+  }, [budgets, currentYear, maximumYear]);
 
   const categories = useMemo(
     () => [...new Set(transactions.map((item) => item.category))].sort(),
@@ -76,6 +105,14 @@ export default function Budgets({
   const remaining = totalBudget - totalSpent;
 
   const handleSaveBudget = async (budget: NewBudget) => {
+    if (!canManageBudgets) {
+      throw new Error("Previous-year budgets cannot be modified.");
+    }
+
+    if (budget.year > maximumYear) {
+      throw new Error(`You can only create budgets up to ${maximumYear}.`);
+    }
+
     const duplicate = monthlyBudgets.find(
       (item) =>
         item.category.toLowerCase() === budget.category.toLowerCase() &&
@@ -87,6 +124,10 @@ export default function Budgets({
     }
 
     if (editingBudget) {
+      if (editingBudget.year < currentYear) {
+        throw new Error("Previous-year budgets cannot be edited.");
+      }
+
       await onUpdateBudget(editingBudget.id, budget);
     } else {
       await onAddBudget(budget);
@@ -96,130 +137,192 @@ export default function Budgets({
     setEditingBudget(undefined);
   };
 
+  const handleDeleteBudget = async (budget: Budget) => {
+    if (budget.year < currentYear) return;
+
+    const confirmed = window.confirm(
+      `Delete the ${budget.category} budget for ${budget.month}/${budget.year}?`
+    );
+
+    if (!confirmed) return;
+
+    setDeletingBudgetId(budget.id);
+    setDeleteError("");
+
+    try {
+      await onDeleteBudget(budget.id);
+    } catch (err) {
+      setDeleteError(
+        err instanceof Error ? err.message : "Failed to delete budget."
+      );
+    } finally {
+      setDeletingBudgetId(null);
+    }
+  };
+
   const openAddModal = () => {
+    if (!canManageBudgets) return;
+
     setEditingBudget(undefined);
     setIsModalOpen(true);
   };
 
   const openEditModal = (budget: Budget) => {
+    if (budget.year < currentYear) return;
+
     setEditingBudget(budget);
     setIsModalOpen(true);
   };
 
   return (
-    <div className="space-y-6">
-      <section className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h2 className="text-lg font-semibold text-[#25352E]">
-            Monthly budget overview
-          </h2>
-          <p className="mt-1 text-sm text-[#89928B]">
-            Plan your spending and keep track of your limits.
-          </p>
+    <div className="space-y-7">
+      {/* Monthly summary */}
+      <section className="overflow-hidden rounded-2xl bg-[#172B27] p-6 text-white sm:p-7">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p className="text-sm font-medium text-[#B5C9B8]">
+              Monthly budget
+            </p>
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
+              {formatAmount(totalBudget)}
+            </h2>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <select
+              value={month}
+              onChange={(e) => setMonth(Number(e.target.value))}
+              className="rounded-lg border border-white/20 bg-[#263D34] px-3 py-2.5 text-sm text-white [color-scheme:dark] outline-none focus:border-[#B5C9B8]"
+            >
+              {Array.from({ length: 12 }, (_, index) => (
+                <option key={index + 1} value={index + 1}>
+                  {new Date(2000, index).toLocaleDateString("en-IN", {
+                    month: "long",
+                  })}
+                </option>
+              ))}
+            </select>
+
+            <select
+              value={year}
+              onChange={(e) => setYear(Number(e.target.value))}
+              className="rounded-lg border border-white/20 bg-[#263D34] px-3 py-2.5 text-sm text-white [color-scheme:dark] outline-none focus:border-[#B5C9B8]"
+            >
+              {years.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
-        <button
-          onClick={openAddModal}
-          className="rounded-lg bg-[#172B27] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#30473F]"
-        >
-          + Add budget
-        </button>
+        <div className="mt-7 grid grid-cols-2 gap-5 border-t border-white/15 pt-5 sm:grid-cols-3">
+          <div>
+            <p className="text-xs text-[#B5C9B8]">Spent</p>
+            <p className="mt-1.5 text-lg font-semibold">
+              {formatAmount(totalSpent)}
+            </p>
+          </div>
+
+          <div>
+            <p className="text-xs text-[#B5C9B8]">
+              {remaining >= 0 ? "Available" : "Over budget"}
+            </p>
+            <p
+              className={`mt-1.5 text-lg font-semibold ${
+                remaining < 0 ? "text-[#E6A18A]" : "text-[#D0E0D0]"
+              }`}
+            >
+              {formatAmount(Math.abs(remaining))}
+            </p>
+          </div>
+
+          <div className="col-span-2 sm:col-span-1">
+            <p className="text-xs text-[#B5C9B8]">Categories</p>
+            <p className="mt-1.5 text-lg font-semibold">
+              {monthlyBudgets.length}
+            </p>
+          </div>
+        </div>
       </section>
 
-      <div className="flex flex-wrap items-center gap-3">
-        <select
-          value={month}
-          onChange={(e) => setMonth(Number(e.target.value))}
-          className="rounded-lg border border-[#E5E3DA] bg-white px-3 py-2.5 text-sm text-[#59645D] outline-none focus:border-[#82998A]"
-        >
-          {Array.from({ length: 12 }, (_, index) => (
-            <option key={index + 1} value={index + 1}>
-              {new Date(2000, index).toLocaleDateString("en-IN", {
-                month: "long",
-              })}
-            </option>
-          ))}
-        </select>
+      {/* Category budgets */}
+      <section>
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-lg font-semibold text-[#25352E]">
+              Category budgets
+            </h2>
+            <p className="mt-1 text-sm text-[#929A93]">
+              {monthlyBudgets.length} categories
+            </p>
+          </div>
 
-        <select
-          value={year}
-          onChange={(e) => setYear(Number(e.target.value))}
-          className="rounded-lg border border-[#E5E3DA] bg-white px-3 py-2.5 text-sm text-[#59645D] outline-none focus:border-[#82998A]"
-        >
-          {Array.from(
-            { length: 5 },
-            (_, index) => today.getFullYear() - 2 + index
-          ).map((item) => (
-            <option key={item} value={item}>
-              {item}
-            </option>
-          ))}
-        </select>
-      </div>
+          {canManageBudgets && (
+            <button
+              type="button"
+              onClick={openAddModal}
+              className="rounded-xl bg-[#172B27] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#30473F]"
+            >
+              + Add budget
+            </button>
+          )}
+        </div>
 
-      {loading ? (
-        <p className="py-10 text-center text-sm text-[#89928B]">
-          Loading budgets...
-        </p>
-      ) : error ? (
-        <p className="rounded-lg bg-red-50 p-4 text-sm text-red-600">
-          {error}
-        </p>
-      ) : (
-        <>
-          <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="rounded-2xl bg-[#172B27] p-5 text-white">
-              <p className="text-sm text-[#B5C9B8]">Total budget</p>
-              <p className="mt-3 text-2xl font-semibold">
-                {formatCurrency(totalBudget)}
-              </p>
-            </div>
+        {isPreviousYear && (
+          <div className="mb-5 rounded-xl border border-[#E8E7DF] bg-[#F5F3ED] px-4 py-3 text-sm text-[#65716B]">
+            You are viewing historical budgets. Previous-year budgets are read-only.
+          </div>
+        )}
 
-            <div className="rounded-2xl border border-[#E5E3DA] bg-white p-5">
-              <p className="text-sm text-[#89928B]">Total spent</p>
-              <p className="mt-3 text-2xl font-semibold text-[#303A36]">
-                {formatCurrency(totalSpent)}
-              </p>
-            </div>
+        {year === maximumYear && (
+          <div className="mb-5 rounded-xl border border-[#E8E7DF] bg-[#F5F3ED] px-4 py-3 text-sm text-[#65716B]">
+            You are viewing next year's budgets.
+          </div>
+        )}
 
-            <div className="rounded-2xl border border-[#E5E3DA] bg-white p-5">
-              <p className="text-sm text-[#89928B]">
-                {remaining >= 0 ? "Remaining" : "Over budget"}
+        {loading ? (
+          <div className="rounded-2xl border border-[#E8E7DF] bg-white py-14 text-center text-sm text-[#929A93]">
+            Loading budgets...
+          </div>
+        ) : error ? (
+          <div className="rounded-xl bg-[#F9EFEC] p-4 text-sm text-[#B7654F]">
+            {error}
+          </div>
+        ) : (
+          <>
+            {deleteError && (
+              <p className="mb-4 rounded-xl bg-[#F9EFEC] p-3 text-sm text-[#B7654F]">
+                {deleteError}
               </p>
-              <p
-                className={`mt-3 text-2xl font-semibold ${
-                  remaining < 0 ? "text-[#C77D5B]" : "text-[#668B72]"
-                }`}
-              >
-                {formatCurrency(Math.abs(remaining))}
-              </p>
-            </div>
-          </section>
-
-          <section>
-            <div className="mb-4">
-              <h2 className="text-lg font-semibold text-[#25352E]">
-                Category budgets
-              </h2>
-              <p className="mt-1 text-sm text-[#89928B]">
-                Track spending against each category limit.
-              </p>
-            </div>
+            )}
 
             {budgetData.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-[#D8DCD4] bg-white p-10 text-center">
-                <h3 className="font-semibold text-[#303A36]">
-                  No budgets for this month
+              <div className="rounded-2xl border border-dashed border-[#D8DCD4] bg-white px-6 py-16 text-center">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF3EE] text-xl text-[#668B72]">
+                  +
+                </div>
+
+                <h3 className="mt-4 font-semibold text-[#303A36]">
+                  No budgets yet
                 </h3>
-                <p className="mt-2 text-sm text-[#89928B]">
-                  Create your first category budget to start tracking spending.
+
+                <p className="mt-1 text-sm text-[#929A93]">
+                  {isPreviousYear
+                    ? "There are no saved budgets for this month."
+                    : "Create a budget to start tracking this month."}
                 </p>
-                <button
-                  onClick={openAddModal}
-                  className="mt-5 rounded-lg bg-[#172B27] px-4 py-2.5 text-sm font-medium text-white"
-                >
-                  Create your first budget
-                </button>
+
+                {canManageBudgets && (
+                  <button
+                    type="button"
+                    onClick={openAddModal}
+                    className="mt-5 rounded-xl bg-[#172B27] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#30473F]"
+                  >
+                    Create budget
+                  </button>
+                )}
               </div>
             ) : (
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -229,15 +332,18 @@ export default function Budgets({
                     budget={budget}
                     spent={spent}
                     onEdit={openEditModal}
+                    onDelete={handleDeleteBudget}
+                    deleting={deletingBudgetId === budget.id}
+                    canEdit={budget.year >= currentYear}
                   />
                 ))}
               </div>
             )}
-          </section>
-        </>
-      )}
+          </>
+        )}
+      </section>
 
-      {isModalOpen && (
+      {isModalOpen && canManageBudgets && (
         <BudgetModal
           onClose={() => {
             setIsModalOpen(false);

@@ -1,11 +1,14 @@
-
 {
   "name": "spendtrack-backend",
   "version": "1.0.0",
   "private": true,
   "description": "REST API for SpendTrack personal finance management",
   "scripts": {
-    "dev": "tsx watch src/index.ts"
+    "dev": "tsx watch src/index.ts",
+    "db:seed": "prisma db seed"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",

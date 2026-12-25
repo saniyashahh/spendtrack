@@ -1,0 +1,6 @@
+$kind: http-request
+name: http://localhost:5000/api/transactions/0c407315-6c88-4539-b31c-6360426c123f
+description: ""
+url: http://localhost:5000/api/transactions/0c407315-6c88-4539-b31c-6360426c123f
+method: DELETE
+order: 2000

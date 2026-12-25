@@ -1,0 +1,6 @@
+$kind: http-request
+name: http://localhost:5000/api/budgets
+description: ""
+url: http://localhost:5000/api/budgets
+method: GET
+order: 3000

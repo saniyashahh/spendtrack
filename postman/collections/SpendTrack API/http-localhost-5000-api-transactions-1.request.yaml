@@ -1,0 +1,6 @@
+$kind: http-request
+name: http://localhost:5000/api/transactions
+description: ""
+url: http://localhost:5000/api/transactions
+method: GET
+order: 5000

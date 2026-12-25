@@ -1,4 +1,6 @@
+
 import { useState } from "react";
+import type { FormEvent } from "react";
 import type { Budget, NewBudget } from "../../types/budget";
 
 interface BudgetModalProps {
@@ -27,24 +29,39 @@ export default function BudgetModal({
   const [category, setCategory] = useState(
     existingBudget?.category ?? ""
   );
+
   const [amount, setAmount] = useState(
     existingBudget?.amount.toString() ?? ""
   );
+
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const currentYear = new Date().getFullYear();
+  const maximumYear = currentYear + 1;
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     const numericAmount = Number(amount);
 
+    if (year < currentYear) {
+      setError("Previous-year budgets cannot be modified.");
+      return;
+    }
+
+    if (year > maximumYear) {
+      setError(`Budgets can only be created up to ${maximumYear}.`);
+      return;
+    }
+
     if (!category.trim()) {
-      setError("Please enter a category.");
+      setError("Please select or enter a category.");
       return;
     }
 
     if (!Number.isFinite(numericAmount) || numericAmount <= 0) {
-      setError("Enter a valid budget amount.");
+      setError("Please enter a valid amount.");
       return;
     }
 
@@ -71,35 +88,37 @@ export default function BudgetModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 py-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#101C18]/45 px-4 py-6 backdrop-blur-[3px]"
       onMouseDown={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget && !saving) onClose();
       }}
     >
-      <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
-        <div className="mb-6 flex items-start justify-between">
+      <div className="w-full max-w-md overflow-hidden rounded-2xl border border-[#E8E7DF] bg-white shadow-2xl">
+        <div className="flex items-start justify-between border-b border-[#F0F0EB] px-6 py-5">
           <div>
-            <h2 className="text-xl font-semibold text-[#172B27]">
-              {existingBudget ? "Edit budget" : "Create a budget"}
+            <h2 className="text-lg font-semibold text-[#172B27]">
+              {existingBudget ? "Edit budget" : "New budget"}
             </h2>
-            <p className="mt-1 text-sm text-[#89928B]">
-              Set a spending limit for {monthNames[month - 1]} {year}.
+
+            <p className="mt-1 text-sm text-[#929A93]">
+              {monthNames[month - 1]} {year}
             </p>
           </div>
 
           <button
             type="button"
             onClick={onClose}
-            className="text-xl text-[#89928B] hover:text-[#172B27]"
+            disabled={saving}
             aria-label="Close modal"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-xl text-[#89928B] transition hover:bg-[#F2F3EE] hover:text-[#172B27] disabled:opacity-50"
           >
             ×
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-5">
+        <form onSubmit={handleSubmit} className="space-y-5 px-6 py-6">
           <div>
-            <label className="mb-2 block text-sm font-medium text-[#303A36]">
+            <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-[#65716B]">
               Category
             </label>
 
@@ -107,9 +126,9 @@ export default function BudgetModal({
               list="budget-categories"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              placeholder="e.g. Groceries"
+              placeholder="Choose a category"
               required
-              className="w-full rounded-lg border border-[#E5E3DA] px-4 py-3 text-sm outline-none focus:border-[#82998A]"
+              className="w-full rounded-xl border border-[#E5E7E0] bg-[#FCFCFA] px-4 py-3 text-sm text-[#303A36] outline-none transition placeholder:text-[#A6ADA6] focus:border-[#82998A] focus:bg-white focus:ring-2 focus:ring-[#82998A]/10"
             />
 
             <datalist id="budget-categories">
@@ -120,19 +139,20 @@ export default function BudgetModal({
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-medium text-[#303A36]">
-              Monthly spending limit
+            <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-[#65716B]">
+              Spending limit
             </label>
 
-            <div className="flex items-center rounded-lg border border-[#E5E3DA] px-4 focus-within:border-[#82998A]">
-              <span className="text-sm text-[#89928B]">₹</span>
+            <div className="flex items-center rounded-xl border border-[#E5E7E0] bg-[#FCFCFA] px-4 transition focus-within:border-[#82998A] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#82998A]/10">
+              <span className="text-sm font-medium text-[#89928B]">₹</span>
+
               <input
                 type="number"
                 min="1"
                 step="0.01"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                placeholder="5000"
+                placeholder="5,000"
                 required
                 className="w-full border-0 bg-transparent px-3 py-3 text-sm text-[#303A36] outline-none"
               />
@@ -140,16 +160,17 @@ export default function BudgetModal({
           </div>
 
           {error && (
-            <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
+            <p className="rounded-lg bg-[#F9EFEC] px-3 py-2.5 text-sm text-[#B7654F]">
               {error}
             </p>
           )}
 
-          <div className="flex justify-end gap-3 pt-2">
+          <div className="flex gap-3 pt-2">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-[#E5E3DA] px-4 py-2.5 text-sm text-[#59645D] hover:bg-[#F5F3ED]"
+              disabled={saving}
+              className="flex-1 rounded-xl border border-[#E5E7E0] px-4 py-3 text-sm font-medium text-[#59645D] transition hover:bg-[#F5F3ED] disabled:opacity-50"
             >
               Cancel
             </button>
@@ -157,9 +178,13 @@ export default function BudgetModal({
             <button
               type="submit"
               disabled={saving}
-              className="rounded-lg bg-[#172B27] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#30473F] disabled:opacity-50"
+              className="flex-1 rounded-xl bg-[#172B27] px-4 py-3 text-sm font-medium text-white transition hover:bg-[#30473F] disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {saving ? "Saving..." : existingBudget ? "Save changes" : "Create budget"}
+              {saving
+                ? "Saving..."
+                : existingBudget
+                  ? "Save changes"
+                  : "Create budget"}
             </button>
           </div>
         </form>
